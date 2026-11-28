@@ -1,23 +1,489 @@
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07110e"><title>VELTRIX TRADEGUARD</title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VELTRIX TRADEGUARD</title>
 <style>
-:root{--bg:#07110e;--panel:#0e1b17;--panel2:#13231d;--line:#20372e;--text:#e9f3ed;--muted:#91a79b;--green:#35d399;--gold:#d8b76a;--red:#ff7474;--blue:#7db8ff}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#11251d 0,#07110e 50%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:12px;background:#183127;color:var(--text);padding:11px 14px;font-weight:650}button:hover{filter:brightness(1.12)}button.primary{background:var(--green);color:#06120d;border:0}button.danger{color:#ffd3d3;background:#321a1a;border-color:#623030}button.small{padding:7px 10px;font-size:13px}.wrap{max-width:1200px;margin:auto;padding:18px}.header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 0 20px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border:1px solid var(--green);border-radius:13px;display:grid;place-items:center;color:var(--green);font-weight:900;letter-spacing:-1px}.brand h1{margin:0;font-size:18px;letter-spacing:1px}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}.badge{font-size:11px;color:var(--green);border:1px solid #285844;padding:6px 10px;border-radius:99px}.nav{display:flex;gap:7px;overflow:auto;margin-bottom:16px;padding-bottom:5px}.nav button{white-space:nowrap;background:transparent;color:var(--muted)}.nav button.active{background:#183127;color:var(--green);border-color:#2b5742}.view{display:none}.view.active{display:block}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.card{background:linear-gradient(150deg,var(--panel),#0a1511);border:1px solid var(--line);border-radius:18px;padding:16px;min-width:0}.card h3{font-size:14px;margin:0 0 12px}.kpi .label{font-size:12px;color:var(--muted)}.kpi .value{font-size:27px;font-weight:800;margin-top:6px;letter-spacing:-.4px}.kpi .hint{font-size:11px;color:var(--muted);margin-top:4px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:20px 0 12px}.section-head h2{font-size:17px;margin:0}.muted{color:var(--muted)}.smalltxt{font-size:12px;color:var(--muted)}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:12px;color:var(--muted)}input,select,textarea{background:#08120f;border:1px solid var(--line);color:var(--text);border-radius:11px;padding:11px;width:100%;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--green)}textarea{min-height:80px;resize:vertical}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.record{padding:13px;border:1px solid var(--line);border-radius:13px;margin-top:10px;background:#0b1712}.recordtop{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.tag{font-size:11px;padding:4px 8px;border-radius:99px;background:#183127;color:var(--green)}.tag.loss{background:#321a1a;color:var(--red)}.tag.be{background:#2b2618;color:var(--gold)}.tag.unknown{background:#1b2531;color:var(--blue)}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-weight:600}.chart{width:100%;height:220px;display:block}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.day{min-height:64px;border:1px solid var(--line);border-radius:9px;padding:5px;font-size:11px;background:#0b1712}.day .num{font-weight:700}.day .result{font-size:10px;margin-top:6px}.day.good{border-color:#286448;background:#10251b}.day.bad{border-color:#613333;background:#211313}.day.today{outline:1px solid var(--gold)}.calendarhead{text-align:center;color:var(--muted);font-size:11px;padding:4px}.empty{padding:24px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:13px}.foot{margin:26px 0 12px;color:var(--muted);font-size:11px;line-height:1.6}.notice{border:1px solid #54452b;background:#211d13;color:#e9d6a7;padding:12px;border-radius:12px;font-size:12px;margin:12px 0}.progress{height:8px;background:#15251e;border-radius:20px;overflow:hidden}.progress>div{height:100%;background:var(--green)}.checkrow{display:flex;gap:10px;align-items:center}.checkrow input{width:auto}.hidden{display:none}
-@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:540px){.wrap{padding:12px}.grid,.grid.two,.grid.three{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.kpi .value{font-size:24px}.day{min-height:55px}}
-</style></head><body><main class="wrap">
-<header class="header"><div class="brand"><div class="logo">TG</div><div><h1>VELTRIX TRADEGUARD</h1><p>Trading risk & performance intelligence</p></div></div><span class="badge">PHASE 4 · PERFORMANCE INTELLIGENCE</span></header>
-<nav class="nav"><button class="active" data-view="overview">Overview</button><button data-view="journal">Trade Journal</button><button data-view="calendar">Calendar</button><button data-view="guard">Discipline Guard</button><button data-view="risk">Risk Calculator</button><button data-view="lab">Market Lab</button></nav>
-<section id="overview" class="view active"><div class="section-head"><h2>Performance overview</h2><span class="smalltxt">Calculated from journal entries with numeric R values</span></div><div class="grid">
-<div class="card kpi"><div class="label">WIN RATE</div><div class="value" id="winrate">—</div><div class="hint">Win / classified outcomes</div></div><div class="card kpi"><div class="label">PROFIT FACTOR (R)</div><div class="value" id="pf">—</div><div class="hint">Gross positive R ÷ gross negative R</div></div><div class="card kpi"><div class="label">EXPECTANCY</div><div class="value" id="expect">—</div><div class="hint">Average R per recorded R trade</div></div><div class="card kpi"><div class="label">TOTAL NET R</div><div class="value" id="netr">—</div><div class="hint">Sum of numeric R results</div></div>
-<div class="card kpi"><div class="label">WINS</div><div class="value" id="wins">0</div><div class="hint">Classified wins</div></div><div class="card kpi"><div class="label">LOSSES</div><div class="value" id="losses">0</div><div class="hint">Classified losses</div></div><div class="card kpi"><div class="label">BREAK-EVEN</div><div class="value" id="bes">0</div><div class="hint">Classified break-even</div></div><div class="card kpi"><div class="label">R-TRACKED TRADES</div><div class="value" id="rtracked">0</div><div class="hint">Entries with numeric R</div></div></div>
-<div class="grid two" style="margin-top:12px"><div class="card"><h3>Cumulative R curve</h3><canvas id="curve" class="chart"></canvas><div class="smalltxt">Chronological journal entries with R results. Not a forecast.</div></div><div class="card"><h3>Performance summary</h3><div id="summary" class="muted">Add journal entries with R values to see analytics.</div><div style="margin-top:14px"><h3>Discipline compliance</h3><div class="checkrow"><span id="disciplineText" class="muted">No entries yet</span></div><div class="progress" style="margin-top:8px"><div id="disciplineBar" style="width:0%"></div></div></div></div></div>
-<div class="notice">Analytics are descriptive, not predictive. R-based statistics require you to enter each trade's result in multiples of initial risk (R). No live market data or trading signals are provided.</div></section>
-<section id="journal" class="view"><div class="section-head"><h2>Trade journal</h2><span class="smalltxt">Saved locally on this device/browser</span></div><div class="card"><form id="tradeForm"><div class="formgrid"><div class="field"><label>Date</label><input id="date" type="date" required></div><div class="field"><label>Instrument / market</label><input id="instrument" placeholder="e.g. EURUSD, BTCUSD" required></div><div class="field"><label>Classification</label><select id="classification"><option value="unclassified">Unclassified</option><option value="win">Win</option><option value="loss">Loss</option><option value="breakeven">Break-even</option></select></div><div class="field"><label>Outcome (R) · optional</label><input id="rvalue" type="number" step="0.01" placeholder="e.g. 1.5 or -1"></div><div class="field"><label>Net P/L amount · optional</label><input id="pnl" type="number" step="0.01" placeholder="Currency amount (not used in R metrics)"></div><div class="field"><label>Did you follow your plan?</label><select id="followed"><option value="unknown">Not recorded</option><option value="yes">Yes</option><option value="no">No</option></select></div><div class="field full"><label>Observation / setup</label><textarea id="observation" placeholder="What was your setup and reasoning?"></textarea></div><div class="field full"><label>Reflection</label><textarea id="reflection" placeholder="What did you learn? What would you improve?"></textarea></div></div><div class="actions"><button class="primary" type="submit">Save trade</button><button type="reset">Reset form</button></div></form></div><div class="section-head"><h2>Saved entries</h2><div class="actions"><button class="small" id="export">Export CSV</button><button class="small danger" id="clear">Clear journal</button></div></div><div id="records"></div></section>
-<section id="calendar" class="view"><div class="section-head"><h2>Trading activity calendar</h2><div class="actions"><button class="small" id="prevMonth">Previous</button><button class="small" id="nextMonth">Next</button></div></div><div class="card"><div id="monthTitle" class="section-head"></div><div id="calHead" class="calendar"></div><div id="cal" class="calendar"></div></div></section>
-<section id="guard" class="view"><div class="section-head"><h2>Discipline guard</h2></div><div class="grid two"><div class="card"><h3>Guardrail configuration</h3><div class="formgrid"><div class="field"><label>Maximum trades per day</label><input id="maxTrades" type="number" min="1"></div><div class="field"><label>Daily loss limit (R)</label><input id="maxLoss" type="number" step="0.1" min="0.1"></div><div class="field"><label>Session stop time</label><input id="stopTime" type="time"></div></div><div class="actions"><button class="primary" id="saveGuard">Save guardrails</button><button id="checkGuard">Check today's journal</button></div><div id="guardResult" class="notice hidden"></div></div><div class="card"><h3>Pre-trade checklist</h3><div id="checks"></div><button class="small" id="resetChecks" style="margin-top:10px">Reset checklist</button><p class="smalltxt">Checklist state is temporary and resets when this page is reloaded.</p></div></div></section>
-<section id="risk" class="view"><div class="section-head"><h2>Risk calculator</h2><span class="smalltxt">Illustrative calculation</span></div><div class="card"><div class="formgrid"><div class="field"><label>Account balance</label><input id="balance" type="number" min="0" placeholder="e.g. 1000"></div><div class="field"><label>Risk per trade (%)</label><input id="riskPct" type="number" step="0.1" min="0" placeholder="e.g. 1"></div><div class="field"><label>Entry price</label><input id="entry" type="number" step="any"></div><div class="field"><label>Stop-loss price</label><input id="stop" type="number" step="any"></div><div class="field"><label>Value per price unit per position unit</label><input id="unitValue" type="number" step="any" value="1"></div></div><div class="actions"><button class="primary" id="calcRisk">Calculate</button></div><div id="riskOutput" class="notice hidden"></div><p class="smalltxt">Verify contract specifications, tick values, leverage and fees with your broker. This is not an execution tool.</p></div></section>
-<section id="lab" class="view"><div class="section-head"><h2>Market Lab</h2><span class="smalltxt">Sample simulation · not live market data</span></div><div class="card"><canvas id="sample" class="chart"></canvas><div class="actions"><button class="primary" id="refreshSample">Generate sample chart</button></div><div class="notice">Sample chart only. It does not represent real prices, predict market movements or generate trading signals.</div></div></section>
-<footer class="foot">VELTRIX TRADEGUARD · VELTRIX Digital Technologies. This tool is for recordkeeping, educational and risk-awareness purposes. It does not provide investment advice, financial advice, live market data, execution or guaranteed results.</footer></main>
-<script>
-(()=>{const STORE='veltrix_tradeguard_v2',JKEY=STORE+'_journal',GKEY=STORE+'_guard';const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),fmt=(n,d=2)=>Number(n).toFixed(d);let trades=[],guard={maxTrades:3,maxLoss:2,stopTime:''},calDate=new Date();function load(){try{trades=JSON.parse(localStorage.getItem(JKEY)||'[]')}catch{trades=[]}try{guard={...guard,...JSON.parse(localStorage.getItem(GKEY)||'{}')}}catch{}}function save(){localStorage.setItem(JKEY,JSON.stringify(trades))}function classified(t){return t.classification||t.result||'unclassified'}function stats(){let wins=trades.filter(t=>classified(t)==='win').length,losses=trades.filter(t=>classified(t)==='loss').length,be=trades.filter(t=>classified(t)==='breakeven').length,rs=trades.filter(t=>t.r!==''&&t.r!=null&&Number.isFinite(Number(t.r))).map(t=>Number(t.r));let positive=rs.filter(x=>x>0).reduce((a,b)=>a+b,0),negative=Math.abs(rs.filter(x=>x<0).reduce((a,b)=>a+b,0)),net=rs.reduce((a,b)=>a+b,0),pf=negative?positive/negative:(positive>0?'∞':'—');let classifiedN=wins+losses,winrate=classifiedN?wins/classifiedN*100:null,expect=rs.length?net/rs.length:null;let yes=trades.filter(t=>t.followed==='yes').length,no=trades.filter(t=>t.followed==='no').length,known=yes+no;return{wins,losses,be,rs,positive,negative,net,pf,winrate,expect,yes,no,known,classifiedN}}function renderStats(){let s=stats();$('winrate').textContent=s.winrate==null?'—':fmt(s.winrate,1)+'%';$('pf').textContent=typeof s.pf==='number'?fmt(s.pf,2):s.pf;$('expect').textContent=s.expect==null?'—':fmt(s.expect,2)+' R';$('netr').textContent=s.rs.length?fmt(s.net,2)+' R':'—';$('wins').textContent=s.wins;$('losses').textContent=s.losses;$('bes').textContent=s.be;$('rtracked').textContent=s.rs.length;$('disciplineText').textContent=s.known?`${s.yes} followed · ${s.no} not followed · ${fmt(s.yes/s.known*100,1)}% adherence among recorded responses`:'No entries yet';$('disciplineBar').style.width=s.known?`${s.yes/s.known*100}%`:'0%';let lines=[];lines.push(`${trades.length} journal entries recorded.`);lines.push(`${s.rs.length} entries include R results.`);if(s.rs.length){lines.push(`Average outcome: ${fmt(s.expect,2)}R per R-tracked trade.`);lines.push(`Net recorded outcome: ${fmt(s.net,2)}R.`)}$('summary').innerHTML=lines.map(esc).join('<br>');drawCurve(s.rs);renderCalendar()}function drawCurve(rs){let c=$('curve'),ctx=c.getContext('2d'),w=c.clientWidth||300,h=220,dpr=devicePixelRatio||1;c.width=w*dpr;c.height=h*dpr;ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);ctx.strokeStyle='#20372e';ctx.lineWidth=1;for(let i=1;i<5;i++){ctx.beginPath();ctx.moveTo(0,h*i/5);ctx.lineTo(w,h*i/5);ctx.stroke()}if(!rs.length){ctx.fillStyle='#91a79b';ctx.font='13px system-ui';ctx.fillText('Add R outcomes to plot your curve',12,25);return}let vals=[0];rs.forEach(r=>vals.push(vals.at(-1)+r));let min=Math.min(...vals),max=Math.max(...vals);if(min===max){min-=1;max+=1}let pad=16;ctx.strokeStyle='#35d399';ctx.lineWidth=2.5;ctx.beginPath();vals.forEach((v,i)=>{let x=pad+i*(w-2*pad)/(vals.length-1),y=h-pad-(v-min)*(h-2*pad)/(max-min);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();ctx.fillStyle='#d8b76a';vals.forEach((v,i)=>{let x=pad+i*(w-2*pad)/(vals.length-1),y=h-pad-(v-min)*(h-2*pad)/(max-min);ctx.beginPath();ctx.arc(x,y,3,0,Math.PI*2);ctx.fill()})}function renderRecords(){let root=$('records');if(!trades.length){root.innerHTML='<div class="empty">No trades recorded yet. Add your first journal entry above.</div>';return}root.innerHTML=trades.slice().reverse().map(t=>{let tag=classified(t),cl=tag==='loss'?'loss':tag==='breakeven'?'be':tag==='unclassified'?'unknown':'';return `<div class="record"><div class="recordtop"><div><strong>${esc(t.instrument)}</strong> <span class="tag ${cl}">${esc(tag)}</span></div><div>${esc(t.date)} · ${t.r!==''&&t.r!=null?`${esc(t.r)}R`:'No R recorded'} · ${t.followed==='yes'?'Plan followed':t.followed==='no'?'Plan not followed':'Adherence unknown'}</div></div>${t.observation?`<p><b>Setup:</b> ${esc(t.observation)}</p>`:''}${t.reflection?`<p><b>Reflection:</b> ${esc(t.reflection)}</p>`:''}<div class="actions"><button class="small" data-class="win" data-id="${esc(t.id)}">Mark win</button><button class="small" data-class="loss" data-id="${esc(t.id)}">Mark loss</button><button class="small" data-class="breakeven" data-id="${esc(t.id)}">Break-even</button><button class="small danger" data-delete="${esc(t.id)}">Delete</button></div></div>`}).join('');root.querySelectorAll('[data-class]').forEach(b=>b.onclick=()=>{let t=trades.find(x=>String(x.id)===b.dataset.id);if(t){t.classification=b.dataset.class;save();renderRecords();renderStats()}});root.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>{if(confirm('Delete this journal entry?')){trades=trades.filter(t=>String(t.id)!==b.dataset.delete);save();renderRecords();renderStats()}})}function renderCalendar(){let y=calDate.getFullYear(),m=calDate.getMonth();$('monthTitle').textContent=calDate.toLocaleDateString(undefined,{month:'long',year:'numeric'});$('calHead').innerHTML=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(x=>`<div class="calendarhead">${x}</div>`).join('');let first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate(),today=new Date().toISOString().slice(0,10),cells='';for(let i=0;i<first;i++)cells+='<div class="day"></div>';for(let d=1;d<=days;d++){let ds=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`,list=trades.filter(t=>t.date===ds),sum=list.filter(t=>t.r!==''&&t.r!=null&&Number.isFinite(Number(t.r))).reduce((a,t)=>a+Number(t.r),0),cls=sum>0?'good':sum<0?'bad':'';cells+=`<div class="day ${cls} ${ds===today?'today':''}"><div class="num">${d}</div>${list.length?`<div class="result">${list.length} trade${list.length!==1?'s':''}</div>${list.some(t=>t.r!==''&&t.r!=null)?`<div class="result">${fmt(sum,2)}R</div>`:''}`:''}</div>`} $('cal').innerHTML=cells}function csv(){let rows=[['Date','Instrument','Classification','Outcome R','Net P/L','Plan Followed','Observation','Reflection'],...trades.map(t=>[t.date,t.instrument,classified(t),t.r??'',t.pnl??'',t.followed??'unknown',t.observation??'',t.reflection??''])];let str=rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');let blob=new Blob([str],{type:'text/csv'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='veltrix-tradeguard-journal.csv';a.click();URL.revokeObjectURL(url)}function renderGuard(){ $('maxTrades').value=guard.maxTrades??3;$('maxLoss').value=guard.maxLoss??2;$('stopTime').value=guard.stopTime??''}function sampleChart(){let c=$('sample'),ctx=c.getContext('2d'),w=c.clientWidth||300,h=220,dpr=devicePixelRatio||1;c.width=w*dpr;c.height=h*dpr;ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);let v=Array.from({length:40},()=>Math.random()*2-1),p=[100];v.forEach(x=>p.push(Math.max(20,p.at(-1)+x*4)));let min=Math.min(...p),max=Math.max(...p);ctx.strokeStyle='#20372e';for(let i=1;i<5;i++){ctx.beginPath();ctx.moveTo(0,h*i/5);ctx.lineTo(w,h*i/5);ctx.stroke()}ctx.strokeStyle='#7db8ff';ctx.lineWidth=2;ctx.beginPath();p.forEach((x,i)=>{let px=i*(w-12)/(p.length-1),py=h-12-(x-min)*(h-24)/(max-min||1);i?ctx.lineTo(px,py):ctx.moveTo(px,py)});ctx.stroke()}document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.view).classList.add('active');if(b.dataset.view==='overview')renderStats()});$('date').value=new Date().toISOString().slice(0,10);$('tradeForm').onsubmit=e=>{e.preventDefault();let r=$('rvalue').value,pnl=$('pnl').value;trades.push({id:Date.now().toString(),date:$('date').value,instrument:$('instrument').value.trim(),classification:$('classification').value,r:r===''?'':Number(r),pnl:pnl===''?'':Number(pnl),followed:$('followed').value,observation:$('observation').value.trim(),reflection:$('reflection').value.trim()});save();e.target.reset();$('date').value=new Date().toISOString().slice(0,10);renderRecords();renderStats();alert('Trade saved locally.');};$('export').onclick=csv;$('clear').onclick=()=>{if(confirm('Clear ALL journal entries stored in this browser? Export a backup first if needed.')){trades=[];save();renderRecords();renderStats()}};$('prevMonth').onclick=()=>{calDate.setMonth(calDate.getMonth()-1);renderCalendar()};$('nextMonth').onclick=()=>{calDate.setMonth(calDate.getMonth()+1);renderCalendar()};$('saveGuard').onclick=()=>{guard={maxTrades:Number($('maxTrades').value)||3,maxLoss:Number($('maxLoss').value)||2,stopTime:$('stopTime').value};localStorage.setItem(GKEY,JSON.stringify(guard));alert('Guardrails saved locally.')};$('checkGuard').onclick=()=>{let today=new Date().toISOString().slice(0,10),tod=trades.filter(t=>t.date===today),lossR=Math.abs(tod.filter(t=>Number(t.r)<0).reduce((a,t)=>a+Number(t.r),0));let issues=[];if(tod.length>=Number(guard.maxTrades))issues.push('Trade count is at or above your configured limit.');if(lossR>=Number(guard.maxLoss))issues.push('Recorded losses in R have reached your configured limit.');if(guard.stopTime&&new Date().toTimeString().slice(0,5)>=guard.stopTime)issues.push('Configured session stop time has passed.');let el=$('guardResult');el.classList.remove('hidden');el.textContent=issues.length?'Warning: '+issues.join(' '):'No configured guardrail threshold appears breached based on today’s journal records. This is not a trading lock.'};let items=['I identified a setup and defined invalidation.','I checked risk and sizing before entry.','I accepted the stop-loss before entry.','I am not trading to recover previous losses.','I am within my planned session limits.'];$('checks').innerHTML=items.map((x,i)=>`<label class="checkrow" style="margin:12px 0"><input type="checkbox" id="ck${i}"><span>${esc(x)}</span></label>`).join('');$('resetChecks').onclick=()=>items.forEach((_,i)=>$('ck'+i).checked=false);$('calcRisk').onclick=()=>{let bal=Number($('balance').value),pct=Number($('riskPct').value),entry=Number($('entry').value),stop=Number($('stop').value),unit=Number($('unitValue').value);let out=$('riskOutput');out.classList.remove('hidden');if(!(bal>0&&pct>0&&entry>0&&stop>0&&unit>0)){out.textContent='Enter positive values in all fields to calculate.';return}let risk=bal*pct/100,dist=Math.abs(entry-stop),qty=risk/(dist*unit);out.textContent=`Estimated risk budget: ${fmt(risk,2)} · Price distance: ${fmt(dist,5)} · Approximate size: ${fmt(qty,4)} units/lots/contracts (verify instrument conventions)`};$('refreshSample').onclick=sampleChart;load();renderGuard();renderRecords();renderStats();sampleChart();window.addEventListener('resize',()=>{renderStats();sampleChart()});})();
-</script></body></html>
+:root{--bg:#07110d;--panel:#101b15;--panel2:#15231b;--green:#16a34a;--gold:#d4af37;--white:#f5f7f5;--muted:#94a39a;--red:#ef4444;--line:#26372d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif}
+header{padding:20px;border-bottom:1px solid var(--line);background:#0b1510;position:sticky;top:0;z-index:10}
+.brand{font-size:22px;font-weight:800;letter-spacing:2px}.brand span{color:var(--gold)}
+header small{color:var(--muted)}
+nav{display:flex;gap:8px;overflow:auto;padding:12px;background:#0b1510;position:sticky;top:74px;z-index:9}
+nav button{white-space:nowrap}
+button,.btn{background:var(--green);border:0;color:white;padding:11px 15px;border-radius:9px;font-weight:700;cursor:pointer}
+button:hover{opacity:.85}
+button.secondary{background:#223329}
+button.gold{background:var(--gold);color:#111}
+button.danger{background:#7f2525}
+main{padding:16px;max-width:1300px;margin:auto}
+.page{display:none}.page.active{display:block}
+h1{font-size:24px;margin:12px 0}h2{font-size:18px}
+p{color:var(--muted);line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);padding:17px;border-radius:15px;margin-bottom:15px}
+.metric{font-size:30px;font-weight:800;margin-top:10px}
+.metric.gold{color:var(--gold)}
+.metric.green{color:#4ade80}
+.metric.red{color:#f87171}
+.label{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+input,select,textarea{width:100%;padding:12px;background:#0b1510;border:1px solid var(--line);border-radius:8px;color:white;margin:6px 0 12px}
+label{font-size:13px;color:var(--muted)}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+table{width:100%;border-collapse:collapse;min-width:750px}
+th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line);font-size:13px}
+th{color:var(--gold)}
+.tablewrap{overflow:auto}
+.tag{padding:5px 8px;border-radius:20px;background:#23362a;font-size:11px}
+.win{color:#4ade80}.loss{color:#f87171}.neutral{color:var(--gold)}
+canvas{width:100%;height:260px;background:#0b1510;border-radius:10px}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.day{min-height:70px;border:1px solid var(--line);padding:6px;border-radius:8px;background:#0b1510;font-size:12px}
+.dayhead{color:var(--muted);text-align:center;padding:8px}
+.day.pos{border-color:#168542}.day.neg{border-color:#a83232}
+.small{font-size:12px;color:var(--muted)}
+.notice{padding:12px;background:#17281e;border:1px solid #34543d;border-radius:10px;margin-bottom:15px}
+hr{border-color:var(--line)}
+@media(max-width:600px){header{padding:14px}nav{top:66px}main{padding:10px}.metric{font-size:24px}.card{padding:13px}}
+</style>
+</head>
+<body>
 
-HTML
+<header>
+<div class="brand">VELTRIX <span>TRADEGUARD</span></div>
+<small>Trading Risk Intelligence & Discipline System</small>
+</header>
+
+<nav>
+<button class="secondary" onclick="show('overview')">Overview</button>
+<button class="secondary" onclick="show('journal')">Trade Journal</button>
+<button class="secondary" onclick="show('calendar')">Calendar</button>
+<button class="secondary" onclick="show('guard')">Discipline Guard</button>
+<button class="secondary" onclick="show('calculator')">Risk Calculator</button>
+<button class="secondary" onclick="show('lab')">Market Lab</button>
+</nav>
+
+<main>
+
+<section id="overview" class="page active">
+<h1>Performance Intelligence</h1>
+<p>Measure your trading performance. Review your decisions. Protect your capital.</p>
+
+<div class="grid">
+<div class="card"><div class="label">Total Trades</div><div class="metric" id="totalTrades">0</div></div>
+<div class="card"><div class="label">Win Rate</div><div class="metric green" id="winRate">0%</div></div>
+<div class="card"><div class="label">Net R</div><div class="metric gold" id="netR">0R</div></div>
+<div class="card"><div class="label">Profit Factor</div><div class="metric" id="profitFactor">0</div></div>
+<div class="card"><div class="label">Expectancy</div><div class="metric gold" id="expectancy">0R</div></div>
+<div class="card"><div class="label">Average Win</div><div class="metric green" id="avgWin">0R</div></div>
+<div class="card"><div class="label">Average Loss</div><div class="metric red" id="avgLoss">0R</div></div>
+<div class="card"><div class="label">Plan Compliance</div><div class="metric" id="compliance">0%</div></div>
+</div>
+
+<div class="card">
+<h2>Cumulative R Performance</h2>
+<canvas id="curve"></canvas>
+<p class="small">Cumulative recorded R across your journal entries.</p>
+</div>
+
+<div class="card">
+<h2>Performance Summary</h2>
+<div id="summary"></div>
+</div>
+</section>
+
+<section id="journal" class="page">
+<h1>Trade Journal</h1>
+<p>Record trades and review execution, outcomes and discipline.</p>
+
+<div class="card">
+<h2>Record a Trade</h2>
+<form id="tradeForm">
+<div class="formgrid">
+<div><label>Date</label><input type="date" id="tradeDate" required></div>
+<div><label>Instrument</label><input id="instrument" placeholder="e.g. EURUSD, BTCUSD" required></div>
+<div><label>Direction</label><select id="direction"><option>Long</option><option>Short</option></select></div>
+<div><label>Setup / Strategy</label><input id="setup" placeholder="Strategy used"></div>
+<div><label>Outcome</label><select id="outcome"><option value="unclassified">Unclassified</option><option value="win">Win</option><option value="loss">Loss</option><option value="breakeven">Breakeven</option></select></div>
+<div><label>Outcome (R)</label><input type="number" step="0.01" id="rValue" placeholder="e.g. 2 or -1"></div>
+<div><label>Net P/L (optional)</label><input type="number" step="0.01" id="pnl" placeholder="Amount"></div>
+<div><label>Followed trading plan?</label><select id="followed"><option value="yes">Yes</option><option value="no">No</option><option value="partial">Partially</option></select></div>
+</div>
+<label>Notes</label>
+<textarea id="notes" rows="3" placeholder="Reason for entry, execution, mistakes, observations..."></textarea>
+<button type="submit">Save Trade</button>
+</form>
+</div>
+
+<div class="card">
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<button class="gold" onclick="exportCSV()">Export CSV</button>
+<button class="danger" onclick="clearJournal()">Clear Journal</button>
+</div>
+</div>
+
+<div class="card">
+<h2>Trade Records</h2>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Date</th><th>Instrument</th><th>Direction</th><th>Setup</th><th>Outcome</th><th>R</th><th>P/L</th><th>Plan</th><th>Notes</th><th>Delete</th></tr></thead>
+<tbody id="tradeRows"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section id="calendar" class="page">
+<h1>Trading Activity Calendar</h1>
+<div class="card">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+<button class="secondary" onclick="changeMonth(-1)">Previous</button>
+<h2 id="monthTitle"></h2>
+<button class="secondary" onclick="changeMonth(1)">Next</button>
+</div>
+<div class="calendar" id="calendarGrid"></div>
+</div>
+</section>
+
+<section id="guard" class="page">
+<h1>Discipline Guard</h1>
+<p>Configure personal risk and behavior limits. These are reminders and self-monitoring tools, not broker-side controls.</p>
+
+<div class="card">
+<h2>Guardrail Settings</h2>
+<div class="formgrid">
+<div><label>Maximum trades per day</label><input type="number" id="maxTrades" min="1"></div>
+<div><label>Daily loss limit (R)</label><input type="number" id="dailyLimit" step="0.1"></div>
+<div><label>Maximum consecutive losses</label><input type="number" id="maxLosses" min="1"></div>
+</div>
+<button onclick="saveGuard()">Save Guardrails</button>
+</div>
+
+<div class="card">
+<h2>Today's Guard Status</h2>
+<div id="guardStatus"></div>
+</div>
+</section>
+
+<section id="calculator" class="page">
+<h1>Risk Calculator</h1>
+<p>Illustrative position-sizing calculator. Verify pip values, contract specifications and broker calculations before placing a trade.</p>
+
+<div class="card">
+<div class="formgrid">
+<div><label>Account balance</label><input type="number" id="balance" value="1000"></div>
+<div><label>Risk percentage (%)</label><input type="number" id="riskPct" value="1" step="0.1"></div>
+<div><label>Stop-loss distance (points/pips)</label><input type="number" id="stopDistance" value="20"></div>
+<div><label>Value per point per unit (account currency)</label><input type="number" id="pointValue" value="1" step="0.01"></div>
+</div>
+<button onclick="calculateRisk()">Calculate</button>
+<div id="riskResult" class="notice" style="margin-top:15px">Enter values and calculate.</div>
+</div>
+</section>
+
+<section id="lab" class="page">
+<h1>Market Lab</h1>
+<p>Simulation and educational market-analysis environment. This module does not provide real-time data, trading signals or forecasts.</p>
+<div class="card">
+<h2>Sample Market Data</h2>
+<button onclick="generateLab()">Generate Simulation</button>
+<div id="labOutput" style="margin-top:15px"></div>
+</div>
+</section>
+
+</main>
+
+<script>
+const JOURNAL_KEY="veltrix_tradeguard_v2_journal";
+const GUARD_KEY="veltrix_tradeguard_v2_guard";
+
+let trades=JSON.parse(localStorage.getItem(JOURNAL_KEY)||"[]");
+let guard=JSON.parse(localStorage.getItem(GUARD_KEY)||'{"maxTrades":5,"dailyLimit":3,"maxLosses":3}');
+let calDate=new Date();
+
+const $=id=>document.getElementById(id);
+
+function show(id){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+$(id).classList.add("active");
+renderAll();
+}
+
+function saveTrades(){
+localStorage.setItem(JOURNAL_KEY,JSON.stringify(trades));
+}
+
+function saveGuard(){
+guard={
+maxTrades:Math.max(1,+$("maxTrades").value||1),
+dailyLimit:Math.max(0.1,+$("dailyLimit").value||1),
+maxLosses:Math.max(1,+$("maxLosses").value||1)
+};
+localStorage.setItem(GUARD_KEY,JSON.stringify(guard));
+renderGuard();
+alert("Guardrail settings saved.");
+}
+
+function initGuard(){
+$("maxTrades").value=guard.maxTrades;
+$("dailyLimit").value=guard.dailyLimit;
+$("maxLosses").value=guard.maxLosses;
+}
+
+$("tradeDate").value=new Date().toISOString().slice(0,10);
+
+$("tradeForm").addEventListener("submit",function(e){
+e.preventDefault();
+
+const trade={
+id:Date.now()+Math.random(),
+date:$("tradeDate").value,
+instrument:$("instrument").value.trim(),
+direction:$("direction").value,
+setup:$("setup").value.trim(),
+outcome:$("outcome").value,
+r:$("rValue").value===""?null:+$("rValue").value,
+pnl:$("pnl").value===""?null:+$("pnl").value,
+followed:$("followed").value,
+notes:$("notes").value.trim()
+};
+
+trades.push(trade);
+saveTrades();
+this.reset();
+$("tradeDate").value=new Date().toISOString().slice(0,10);
+renderAll();
+alert("Trade recorded.");
+});
+
+function deleteTrade(id){
+if(!confirm("Delete this trade record?"))return;
+trades=trades.filter(t=>t.id!==id);
+saveTrades();
+renderAll();
+}
+
+function clearJournal(){
+if(!confirm("Delete all journal records? This cannot be undone."))return;
+trades=[];
+saveTrades();
+renderAll();
+}
+
+function getStats(){
+const rs=trades.map(t=>t.r).filter(r=>r!==null&&Number.isFinite(r));
+const wins=rs.filter(r=>r>0);
+const losses=rs.filter(r=>r<0);
+const zero=rs.filter(r=>r===0);
+const totalR=rs.reduce((a,b)=>a+b,0);
+const grossWin=wins.reduce((a,b)=>a+b,0);
+const grossLoss=Math.abs(losses.reduce((a,b)=>a+b,0));
+const pf=grossLoss===0?(grossWin>0?"∞":0):grossWin/grossLoss;
+const expectancy=rs.length?totalR/rs.length:0;
+const avgW=wins.length?grossWin/wins.length:0;
+const avgL=losses.length?losses.reduce((a,b)=>a+b,0)/losses.length:0;
+const classified=trades.filter(t=>t.outcome!=="unclassified");
+const outcomeWins=classified.filter(t=>t.outcome==="win").length;
+const winRate=classified.length?outcomeWins/classified.length*100:0;
+const planTrades=trades.filter(t=>t.followed==="yes");
+const compliance=trades.length?planTrades.length/trades.length*100:0;
+return{rs,wins,losses,zero,totalR,grossWin,grossLoss,pf,expectancy,avgW,avgL,winRate,classified,outcomeWins,compliance};
+}
+
+function renderStats(){
+const s=getStats();
+$("totalTrades").textContent=trades.length;
+$("winRate").textContent=s.winRate.toFixed(1)+"%";
+$("netR").textContent=s.totalR.toFixed(2)+"R";
+$("netR").className="metric "+(s.totalR>=0?"green":"red");
+$("profitFactor").textContent=typeof s.pf==="string"?s.pf:s.pf.toFixed(2);
+$("expectancy").textContent=s.expectancy.toFixed(2)+"R";
+$("avgWin").textContent=s.avgW.toFixed(2)+"R";
+$("avgLoss").textContent=s.avgL.toFixed(2)+"R";
+$("compliance").textContent=s.compliance.toFixed(1)+"%";
+
+$("summary").innerHTML=`
+<p>Recorded R trades: <b>${s.rs.length}</b></p>
+<p>Wins by recorded R: <span class="win">${s.wins.length}</span></p>
+<p>Losses by recorded R: <span class="loss">${s.losses.length}</span></p>
+<p>Zero-R trades: <span class="neutral">${s.zero.length}</span></p>
+<p>Gross profit in R: <b>${s.grossWin.toFixed(2)}R</b></p>
+<p>Gross loss in R: <b>${s.grossLoss.toFixed(2)}R</b></p>
+<p>Trades following plan: <b>${trades.filter(t=>t.followed==="yes").length}</b></p>
+<p>Trades partially following plan: <b>${trades.filter(t=>t.followed==="partial").length}</b></p>
+<p>Trades not following plan: <b>${trades.filter(t=>t.followed==="no").length}</b></p>
+`;
+drawCurve();
+}
+
+function renderJournal(){
+$("tradeRows").innerHTML=trades.slice().reverse().map(t=>`
+<tr>
+<td>${escapeHTML(t.date)}</td>
+<td>${escapeHTML(t.instrument)}</td>
+<td>${escapeHTML(t.direction)}</td>
+<td>${escapeHTML(t.setup||"-")}</td>
+<td><span class="tag">${escapeHTML(t.outcome)}</span></td>
+<td>${t.r===null?"-":Number(t.r).toFixed(2)+"R"}</td>
+<td>${t.pnl===null?"-":Number(t.pnl).toFixed(2)}</td>
+<td>${escapeHTML(t.followed)}</td>
+<td>${escapeHTML(t.notes||"-")}</td>
+<td><button class="danger" onclick="deleteTrade(${t.id})">X</button></td>
+</tr>
+`).join("");
+}
+
+function escapeHTML(value){
+return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function drawCurve(){
+const canvas=$("curve");
+if(!canvas)return;
+const rect=canvas.getBoundingClientRect();
+const dpr=window.devicePixelRatio||1;
+canvas.width=Math.max(300,rect.width)*dpr;
+canvas.height=260*dpr;
+const ctx=canvas.getContext("2d");
+ctx.scale(dpr,dpr);
+const w=canvas.width/dpr,h=canvas.height/dpr;
+ctx.clearRect(0,0,w,h);
+
+const rs=trades.filter(t=>t.r!==null&&Number.isFinite(t.r)).map(t=>t.r);
+if(!rs.length){
+ctx.fillStyle="#94a39a";ctx.font="14px Arial";
+ctx.fillText("Record trades with R values to view performance.",20,30);
+return;
+}
+const values=[];let cum=0;
+rs.forEach(r=>{cum+=r;values.push(cum)});
+const min=Math.min(0,...values),max=Math.max(0,...values);
+const range=max-min||1;
+const pad=30;
+const y=v=>h-pad-(v-min)/range*(h-2*pad);
+const x=i=>pad+i*(w-2*pad)/Math.max(1,values.length-1);
+
+ctx.strokeStyle="#26372d";ctx.lineWidth=1;
+ctx.beginPath();ctx.moveTo(pad,y(0));ctx.lineTo(w-pad,y(0));ctx.stroke();
+
+ctx.strokeStyle="#16a34a";ctx.lineWidth=2;
+ctx.beginPath();
+values.forEach((v,i)=>i===0?ctx.moveTo(x(i),y(v)):ctx.lineTo(x(i),y(v)));
+ctx.stroke();
+
+ctx.fillStyle="#d4af37";
+values.forEach((v,i)=>{ctx.beginPath();ctx.arc(x(i),y(v),3,0,Math.PI*2);ctx.fill()});
+
+ctx.fillStyle="#94a39a";ctx.font="12px Arial";
+ctx.fillText("Cumulative R",pad,15);
+ctx.fillText(values[values.length-1].toFixed(2)+"R",w-pad-40,15);
+}
+
+function exportCSV(){
+if(!trades.length){alert("No trades to export.");return}
+const headers=["Date","Instrument","Direction","Setup","Outcome","R","Net P/L","Followed Plan","Notes"];
+const rows=trades.map(t=>[t.date,t.instrument,t.direction,t.setup,t.outcome,t.r,t.pnl,t.followed,t.notes]);
+const csv=[headers,...rows].map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n");
+const blob=new Blob([csv],{type:"text/csv;charset=utf-8"});
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+a.href=url;a.download="veltrix-tradeguard-journal.csv";
+a.click();
+URL.revokeObjectURL(url);
+}
+
+function changeMonth(n){
+calDate.setMonth(calDate.getMonth()+n);
+renderCalendar();
+}
+
+function renderCalendar(){
+const grid=$("calendarGrid");
+const year=calDate.getFullYear(),month=calDate.getMonth();
+$("monthTitle").textContent=calDate.toLocaleDateString(undefined,{month:"long",year:"numeric"});
+const first=new Date(year,month,1).getDay();
+const count=new Date(year,month+1,0).getDate();
+grid.innerHTML="";
+["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].forEach(d=>{
+grid.innerHTML+=`<div class="dayhead">${d}</div>`;
+});
+for(let i=0;i<first;i++)grid.innerHTML+=`<div class="day"></div>`;
+for(let d=1;d<=count;d++){
+const date=year+"-"+String(month+1).padStart(2,"0")+"-"+String(d).padStart(2,"0");
+const list=trades.filter(t=>t.date===date);
+const rs=list.filter(t=>t.r!==null).map(t=>t.r);
+const total=rs.reduce((a,b)=>a+b,0);
+const cls=rs.length?(total>0?"pos":total<0?"neg":""):"";
+grid.innerHTML+=`<div class="day ${cls}"><b>${d}</b><br>${list.length?list.length+" trade(s)":""}${rs.length?`<br>${total.toFixed(2)}R`:""}</div>`;
+}
+}
+
+function renderGuard(){
+const today=new Date().toISOString().slice(0,10);
+const todayTrades=trades.filter(t=>t.date===today);
+const rs=todayTrades.filter(t=>t.r!==null).map(t=>t.r);
+const totalR=rs.reduce((a,b)=>a+b,0);
+let consecutive=0;
+for(let i=rs.length-1;i>=0;i--){
+if(rs[i]<0)consecutive++;
+else break;
+}
+const warnings=[];
+if(todayTrades.length>=guard.maxTrades)warnings.push("Maximum daily trade count reached.");
+if(totalR<=-guard.dailyLimit)warnings.push("Daily loss limit reached or exceeded.");
+if(consecutive>=guard.maxLosses)warnings.push("Consecutive loss limit reached.");
+$("guardStatus").innerHTML=`
+<p>Today's trades: <b>${todayTrades.length}/${guard.maxTrades}</b></p>
+<p>Today's recorded R: <b>${totalR.toFixed(2)}R</b></p>
+<p>Consecutive recorded losses: <b>${consecutive}/${guard.maxLosses}</b></p>
+${warnings.length?`<div class="notice" style="border-color:#a83232;color:#f87171">${warnings.map(escapeHTML).join("<br>")}</div>`:`<div class="notice">No guardrail thresholds currently triggered by recorded data.</div>`}
+<p class="small">This tool does not automatically stop trading or connect to a broker.</p>`;
+}
+
+function calculateRisk(){
+const balance=+$("balance").value;
+const pct=+$("riskPct").value;
+const distance=+$("stopDistance").value;
+const point=+$("pointValue").value;
+if(balance<=0||pct<=0||distance<=0||point<=0){
+$("riskResult").textContent="Please enter valid positive numbers.";
+return;
+}
+const riskMoney=balance*pct/100;
+const size=riskMoney/(distance*point);
+$("riskResult").innerHTML=`
+<b>Risk amount:</b> ${riskMoney.toFixed(2)}<br>
+<b>Illustrative position size:</b> ${size.toFixed(4)} units<br>
+<b>Estimated stop-loss exposure:</b> ${riskMoney.toFixed(2)}<br>
+<span class="small">Verify contract and point-value specifications with your broker.</span>`;
+}
+
+function generateLab(){
+const assets=["EUR/USD","GBP/USD","USD/JPY","BTC/USD","ETH/USD","XAU/USD"];
+const asset=assets[Math.floor(Math.random()*assets.length)];
+const movement=(Math.random()*2-1)*2;
+const volatility=Math.random()*100;
+$("labOutput").innerHTML=`
+<div class="grid">
+<div class="card"><div class="label">Simulated Instrument</div><div class="metric">${asset}</div></div>
+<div class="card"><div class="label">Randomized Change</div><div class="metric ${movement>=0?"green":"red"}">${movement.toFixed(2)}%</div></div>
+<div class="card"><div class="label">Simulation Volatility Index</div><div class="metric gold">${volatility.toFixed(1)}</div></div>
+</div>
+<div class="notice">This is randomly generated demonstration data. It is not a real market quote, signal or forecast.</div>`;
+}
+
+function renderAll(){
+renderStats();
+renderJournal();
+renderCalendar();
+renderGuard();
+}
+
+window.addEventListener("resize",drawCurve);
+initGuard();
+renderAll();
+</script>
+</body>
+</html>
