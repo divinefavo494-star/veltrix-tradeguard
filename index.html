@@ -18,6 +18,7 @@ button:hover{opacity:.85}
 button.secondary{background:#223329}
 button.gold{background:var(--gold);color:#111}
 button.danger{background:#7f2525}
+button:disabled{opacity:.6;cursor:not-allowed}
 main{padding:16px;max-width:1300px;margin:auto}
 .page{display:none}.page.active{display:block}
 h1{font-size:24px;margin:12px 0}h2{font-size:18px}
@@ -45,17 +46,18 @@ canvas{width:100%;height:260px;background:#0b1510;border-radius:10px}
 .day.pos{border-color:#168542}.day.neg{border-color:#a83232}
 .small{font-size:12px;color:var(--muted)}
 .notice{padding:12px;background:#17281e;border:1px solid #34543d;border-radius:10px;margin-bottom:15px}
+.ai-badge{display:inline-block;padding:6px 10px;border-radius:20px;background:#23362a;color:#4ade80;font-size:12px;font-weight:700;letter-spacing:.5px;margin-bottom:15px}
+.ai-status{color:var(--muted);margin-top:10px;font-size:13px;line-height:1.5}
+.ai-result{white-space:pre-wrap;line-height:1.65;color:var(--white);overflow-wrap:anywhere}
 hr{border-color:var(--line)}
 @media(max-width:600px){header{padding:14px}nav{top:66px}main{padding:10px}.metric{font-size:24px}.card{padding:13px}}
 </style>
 </head>
 <body>
-
 <header>
 <div class="brand">VELTRIX <span>TRADEGUARD</span></div>
-<small>Trading Risk Intelligence & Discipline System</small>
+<small>Trading Risk Intelligence &amp; Discipline System</small>
 </header>
-
 <nav>
 <button class="secondary" onclick="show('overview')">Overview</button>
 <button class="secondary" onclick="show('journal')">Trade Journal</button>
@@ -63,17 +65,12 @@ hr{border-color:var(--line)}
 <button class="secondary" onclick="show('guard')">Discipline Guard</button>
 <button class="secondary" onclick="show('calculator')">Risk Calculator</button>
 <button class="secondary" onclick="show('lab')">Market Lab</button>
-<button class="secondary" onclick="show('ai')">
-  AI Intelligence
-</button>
+<button class="secondary" onclick="show('ai')">AI Intelligence</button>
 </nav>
-
 <main>
-
 <section id="overview" class="page active">
 <h1>Performance Intelligence</h1>
 <p>Measure your trading performance. Review your decisions. Protect your capital.</p>
-
 <div class="grid">
 <div class="card"><div class="label">Total Trades</div><div class="metric" id="totalTrades">0</div></div>
 <div class="card"><div class="label">Win Rate</div><div class="metric green" id="winRate">0%</div></div>
@@ -84,27 +81,13 @@ hr{border-color:var(--line)}
 <div class="card"><div class="label">Average Loss</div><div class="metric red" id="avgLoss">0R</div></div>
 <div class="card"><div class="label">Plan Compliance</div><div class="metric" id="compliance">0%</div></div>
 </div>
-
-<div class="card">
-<h2>Cumulative R Performance</h2>
-<canvas id="curve"></canvas>
-<p class="small">Cumulative recorded R across your journal entries.</p>
-</div>
-
-<div class="card">
-<h2>Performance Summary</h2>
-<div id="summary"></div>
-</div>
+<div class="card"><h2>Cumulative R Performance</h2><canvas id="curve"></canvas><p class="small">Cumulative recorded R across your journal entries.</p></div>
+<div class="card"><h2>Performance Summary</h2><div id="summary"></div></div>
 </section>
-
 <section id="journal" class="page">
-<h1>Trade Journal</h1>
-<p>Record trades and review execution, outcomes and discipline.</p>
-
-<div class="card">
-<h2>Record a Trade</h2>
-<form id="tradeForm">
-<div class="formgrid">
+<h1>Trade Journal</h1><p>Record trades and review execution, outcomes and discipline.</p>
+<div class="card"><h2>Record a Trade</h2>
+<form id="tradeForm"><div class="formgrid">
 <div><label>Date</label><input type="date" id="tradeDate" required></div>
 <div><label>Instrument</label><input id="instrument" placeholder="e.g. EURUSD, BTCUSD" required></div>
 <div><label>Direction</label><select id="direction"><option>Long</option><option>Short</option></select></div>
@@ -113,172 +96,40 @@ hr{border-color:var(--line)}
 <div><label>Outcome (R)</label><input type="number" step="0.01" id="rValue" placeholder="e.g. 2 or -1"></div>
 <div><label>Net P/L (optional)</label><input type="number" step="0.01" id="pnl" placeholder="Amount"></div>
 <div><label>Followed trading plan?</label><select id="followed"><option value="yes">Yes</option><option value="no">No</option><option value="partial">Partially</option></select></div>
-</div>
-<label>Notes</label>
-<textarea id="notes" rows="3" placeholder="Reason for entry, execution, mistakes, observations..."></textarea>
-<button type="submit">Save Trade</button>
-</form>
-</div>
-
-<div class="card">
-<div style="display:flex;gap:10px;flex-wrap:wrap">
-<button class="gold" onclick="exportCSV()">Export CSV</button>
-<button class="danger" onclick="clearJournal()">Clear Journal</button>
-</div>
-</div>
-
-<div class="card">
-<h2>Trade Records</h2>
-<div class="tablewrap">
-<table>
-<thead><tr><th>Date</th><th>Instrument</th><th>Direction</th><th>Setup</th><th>Outcome</th><th>R</th><th>P/L</th><th>Plan</th><th>Notes</th><th>Delete</th></tr></thead>
-<tbody id="tradeRows"></tbody>
-</table>
-</div>
-</div>
+</div><label>Notes</label><textarea id="notes" rows="3" placeholder="Reason for entry, execution, mistakes, observations..."></textarea><button type="submit">Save Trade</button></form></div>
+<div class="card"><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="gold" onclick="exportCSV()">Export CSV</button><button class="danger" onclick="clearJournal()">Clear Journal</button></div></div>
+<div class="card"><h2>Trade Records</h2><div class="tablewrap"><table>
+<thead><tr><th>Date</th><th>Instrument</th><th>Direction</th><th>Setup</th><th>Outcome</th><th>R</th><th>P/L</th><th>Plan</th><th>Notes</th><th>Delete</th></tr></thead><tbody id="tradeRows"></tbody></table></div></div>
 </section>
-
-<section id="calendar" class="page">
-<h1>Trading Activity Calendar</h1>
-<div class="card">
-<div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
-<button class="secondary" onclick="changeMonth(-1)">Previous</button>
-<h2 id="monthTitle"></h2>
-<button class="secondary" onclick="changeMonth(1)">Next</button>
-</div>
-<div class="calendar" id="calendarGrid"></div>
-</div>
-</section>
-
-<section id="guard" class="page">
-<h1>Discipline Guard</h1>
-<p>Configure personal risk and behavior limits. These are reminders and self-monitoring tools, not broker-side controls.</p>
-
-<div class="card">
-<h2>Guardrail Settings</h2>
-<div class="formgrid">
-<div><label>Maximum trades per day</label><input type="number" id="maxTrades" min="1"></div>
-<div><label>Daily loss limit (R)</label><input type="number" id="dailyLimit" step="0.1"></div>
-<div><label>Maximum consecutive losses</label><input type="number" id="maxLosses" min="1"></div>
-</div>
-<button onclick="saveGuard()">Save Guardrails</button>
-</div>
-
-<div class="card">
-<h2>Today's Guard Status</h2>
-<div id="guardStatus"></div>
-</div>
-</section>
-
-<section id="calculator" class="page">
-<h1>Risk Calculator</h1>
-<p>Illustrative position-sizing calculator. Verify pip values, contract specifications and broker calculations before placing a trade.</p>
-
-<div class="card">
-<div class="formgrid">
-<div><label>Account balance</label><input type="number" id="balance" value="1000"></div>
-<div><label>Risk percentage (%)</label><input type="number" id="riskPct" value="1" step="0.1"></div>
-<div><label>Stop-loss distance (points/pips)</label><input type="number" id="stopDistance" value="20"></div>
-<div><label>Value per point per unit (account currency)</label><input type="number" id="pointValue" value="1" step="0.01"></div>
-</div>
-<button onclick="calculateRisk()">Calculate</button>
-<div id="riskResult" class="notice" style="margin-top:15px">Enter values and calculate.</div>
-</div>
-</section>
-
-<section id="lab" class="page">
-<h1>Market Lab</h1>
-<p>Simulation and educational market-analysis environment. This module does not provide real-time data, trading signals or forecasts.</p>
-<div class="card">
-<h2>Sample Market Data</h2>
-<button onclick="generateLab()">Generate Simulation</button>
-<div id="labOutput" style="margin-top:15px"></div>
-</div>
-</section>
+<section id="calendar" class="page"><h1>Trading Activity Calendar</h1><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><button class="secondary" onclick="changeMonth(-1)">Previous</button><h2 id="monthTitle"></h2><button class="secondary" onclick="changeMonth(1)">Next</button></div><div class="calendar" id="calendarGrid"></div></div></section>
+<section id="guard" class="page"><h1>Discipline Guard</h1><p>Configure personal risk and behavior limits. These are reminders and self-monitoring tools, not broker-side controls.</p>
+<div class="card"><h2>Guardrail Settings</h2><div class="formgrid">
+<div><label>Maximum trades per day</label><input type="number" id="maxTrades" min="1"></div><div><label>Daily loss limit (R)</label><input type="number" id="dailyLimit" step="0.1"></div><div><label>Maximum consecutive losses</label><input type="number" id="maxLosses" min="1"></div></div><button onclick="saveGuard()">Save Guardrails</button></div>
+<div class="card"><h2>Today's Guard Status</h2><div id="guardStatus"></div></div></section>
+<section id="calculator" class="page"><h1>Risk Calculator</h1><p>Illustrative position-sizing calculator. Verify pip values, contract specifications and broker calculations before placing a trade.</p>
+<div class="card"><div class="formgrid"><div><label>Account balance</label><input type="number" id="balance" value="1000"></div><div><label>Risk percentage (%)</label><input type="number" id="riskPct" value="1" step="0.1"></div><div><label>Stop-loss distance (points/pips)</label><input type="number" id="stopDistance" value="20"></div><div><label>Value per point per unit (account currency)</label><input type="number" id="pointValue" value="1" step="0.01"></div></div><button onclick="calculateRisk()">Calculate</button><div id="riskResult" class="notice" style="margin-top:15px">Enter values and calculate.</div></div></section>
+<section id="lab" class="page"><h1>Market Lab</h1><p>Simulation and educational market-analysis environment. This module does not provide real-time data, trading signals or forecasts.</p><div class="card"><h2>Sample Market Data</h2><button onclick="generateLab()">Generate Simulation</button><div id="labOutput" style="margin-top:15px"></div></div></section>
 <section id="ai" class="page">
-  <h1>AI Trade Intelligence</h1>
-  <p>Risk-first review. Not live data or a trading signal.</p>
-
-  <div class="card ai-card">
-    <span class="ai-badge">AI PRE-TRADE REVIEW</span>
-
-    <form id="aiForm">
-      <div class="formgrid">
-
-        <div>
-          <label>Instrument *</label>
-          <input id="aiInstrument" placeholder="EURUSD" required>
-        </div>
-
-        <div>
-          <label>Direction</label>
-          <select id="aiDirection">
-            <option>Long</option>
-            <option>Short</option>
-            <option>Not decided</option>
-          </select>
-        </div>
-
-        <div>
-          <label>Timeframe *</label>
-          <input id="aiTimeframe" placeholder="15m, 4H" required>
-        </div>
-
-        <div>
-          <label>Setup *</label>
-          <input id="aiSetup" placeholder="Your setup" required>
-        </div>
-
-        <div>
-          <label>Entry</label>
-          <input id="aiEntry" type="number" step="any">
-        </div>
-
-        <div>
-          <label>Stop</label>
-          <input id="aiStop" type="number" step="any">
-        </div>
-
-        <div>
-          <label>Target</label>
-          <input id="aiTarget" type="number" step="any">
-        </div>
-
-        <div>
-          <label>Account risk %</label>
-          <input id="aiRisk" type="number" step="any">
-        </div>
-
-      </div>
-
-      <label>Additional context</label>
-      <textarea id="aiNotes" rows="4"
-        placeholder="Reasons, context, confirmation rules, uncertainty..."></textarea>
-
-      <button type="submit" id="aiSubmit">
-        Analyze Trade
-      </button>
-
-      <div id="aiStatus" class="ai-status"></div>
-    </form>
-  </div>
-
-  <div class="card">
-    <h2>AI Review</h2>
-    <div id="aiResult" class="ai-result">
-      Your analysis will appear here.
-    </div>
-  </div>
-
-  <div class="card">
-    <p>
-      Analysis requests may include up to 50 recent journal entries
-      as behavioral context. Review privacy before use.
-    </p>
-  </div>
+<h1>AI Trade Intelligence</h1><p>Risk-first review. Not live data or a trading signal.</p>
+<div class="card ai-card"><span class="ai-badge">AI PRE-TRADE REVIEW</span>
+<form id="aiForm"><div class="formgrid">
+<div><label>Instrument *</label><input id="aiInstrument" placeholder="EURUSD" required></div>
+<div><label>Direction</label><select id="aiDirection"><option>Long</option><option>Short</option><option>Not decided</option></select></div>
+<div><label>Timeframe *</label><input id="aiTimeframe" placeholder="15m, 4H" required></div>
+<div><label>Setup *</label><input id="aiSetup" placeholder="Your setup" required></div>
+<div><label>Entry</label><input id="aiEntry" type="number" step="any"></div>
+<div><label>Stop</label><input id="aiStop" type="number" step="any"></div>
+<div><label>Target</label><input id="aiTarget" type="number" step="any"></div>
+<div><label>Account risk %</label><input id="aiRisk" type="number" step="any"></div>
+</div>
+<label>Additional context</label><textarea id="aiNotes" rows="4" placeholder="Reasons, context, confirmation rules, uncertainty..."></textarea>
+<button type="submit" id="aiSubmit">Analyze Trade</button>
+<div id="aiStatus" class="ai-status"></div>
+</form></div>
+<div class="card"><h2>AI Review</h2><div id="aiResult" class="ai-result">Your analysis will appear here.</div></div>
+<div class="card"><p>Analysis requests may include up to 50 recent journal entries as behavioral context. Review privacy before use.</p></div>
 </section>
 </main>
-
 <script>
 const JOURNAL_KEY="veltrix_tradeguard_v2_journal";
 const GUARD_KEY="veltrix_tradeguard_v2_guard";
@@ -557,6 +408,59 @@ $("labOutput").innerHTML=`
 </div>
 <div class="notice">This is randomly generated demonstration data. It is not a real market quote, signal or forecast.</div>`;
 }
+
+document.getElementById("aiForm").addEventListener("submit",async function(e){
+e.preventDefault();
+
+const btn=$("aiSubmit");
+const status=$("aiStatus");
+const result=$("aiResult");
+
+btn.disabled=true;
+btn.textContent="Analyzing...";
+status.textContent="Reviewing trade and risk...";
+result.textContent="";
+
+try{
+const payload={
+instrument:$("aiInstrument").value,
+direction:$("aiDirection").value,
+timeframe:$("aiTimeframe").value,
+setup:$("aiSetup").value,
+entry:$("aiEntry").value,
+stop:$("aiStop").value,
+target:$("aiTarget").value,
+riskPercent:$("aiRisk").value,
+notes:$("aiNotes").value,
+journal:trades.slice(-50).map(t=>({
+date:t.date||"",
+instrument:t.instrument||"",
+r:typeof t.r==="number"?t.r:null,
+outcome:t.outcome||"",
+followed:t.followed||""
+}))
+};
+
+const response=await fetch("/api/analyze",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify(payload)
+});
+
+const data=await response.json();
+if(!response.ok)throw new Error(data.error||"Analysis failed");
+
+result.textContent=data.analysis;
+status.textContent=data.disclaimer||"Analysis complete.";
+
+}catch(err){
+status.textContent="Unable to complete analysis.";
+result.textContent=err.message;
+}finally{
+btn.disabled=false;
+btn.textContent="Analyze Trade";
+}
+});
 
 function renderAll(){
 renderStats();
