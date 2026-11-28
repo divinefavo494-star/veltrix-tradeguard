@@ -81,10 +81,10 @@ export async function onRequestPost({ request, env }) {
     });
 
   } catch (e) {
-    return j({
-      error: "Analysis failed. Check request and AI configuration."
-    }, 500);
-  }
+  return Response.json({
+    error: e?.message || String(e)
+  }, 500);
+}
 }
 
 function j(d, s = 200) {
