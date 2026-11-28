@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -6,11 +5,23 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#07120f">
 <title>VELTRIX TRADEGUARD</title>
+
 <style>
-:root{--bg:#07120f;--panel:#101d19;--panel2:#13241e;--line:#20372e;--text:#e8f2ed;--muted:#91a79c;--green:#42d39a;--gold:#c9a86a;--red:#ff7777}
+:root{
+--bg:#07120f;--panel:#101d19;--panel2:#13241e;
+--line:#20372e;--text:#e8f2ed;--muted:#91a79c;
+--green:#42d39a;--gold:#c9a86a;--red:#ff7777
+}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 80% -20%,#163b2e,transparent 50%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
-header{padding:18px 18px 12px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);position:sticky;top:0;background:#07120fee;backdrop-filter:blur(14px);z-index:5}
+body{
+margin:0;background:radial-gradient(ellipse at 80% -20%,#163b2e,transparent 50%),var(--bg);
+color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif
+}
+header{
+padding:18px 18px 12px;display:flex;justify-content:space-between;
+align-items:center;border-bottom:1px solid var(--line);
+position:sticky;top:0;background:#07120fee;backdrop-filter:blur(14px);z-index:5
+}
 .brand{font-weight:800;letter-spacing:1.5px}
 .brand span{color:var(--green)}
 .pill{font-size:11px;color:var(--green);border:1px solid #2b654c;border-radius:30px;padding:6px 9px}
@@ -30,10 +41,16 @@ nav button.active{background:#164632;border-color:#327955;color:#d8ffed}
 .gold{color:var(--gold)}
 .muted{color:var(--muted)}
 .section-title{font-size:18px;margin:18px 0 12px}
-input,select,textarea{width:100%;background:#091610;border:1px solid var(--line);color:var(--text);border-radius:12px;padding:12px;font:inherit;margin-top:6px}
+input,select,textarea{
+width:100%;background:#091610;border:1px solid var(--line);
+color:var(--text);border-radius:12px;padding:12px;font:inherit;margin-top:6px
+}
 label{display:block;color:var(--muted);font-size:12px;margin:12px 0}
 button{cursor:pointer}
-.primary{background:var(--green);color:#06130d;border:0;border-radius:12px;padding:12px 15px;font-weight:750;width:100%;margin-top:12px}
+.primary{
+background:var(--green);color:#06130d;border:0;border-radius:12px;
+padding:12px 15px;font-weight:750;width:100%;margin-top:12px
+}
 .secondary{background:#18352a;border:1px solid #315b48;color:var(--text);border-radius:12px;padding:10px}
 .row{display:flex;gap:10px;align-items:center}
 .row>*{flex:1}
@@ -46,9 +63,15 @@ button{cursor:pointer}
 .item:last-child{border:0}
 .tag{font-size:11px;border-radius:20px;padding:4px 8px;background:#18372b;color:var(--green)}
 .alert{background:#34251a;border:1px solid #72502b;color:#e9c89c;border-radius:12px;padding:12px;font-size:12px;margin:12px 0}
-@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}.wide{grid-column:span 3}.hero h1{font-size:34px}}
+.statgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:700px){
+.grid{grid-template-columns:repeat(3,1fr)}
+.wide{grid-column:span 3}
+.hero h1{font-size:34px}
+}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -57,6 +80,7 @@ button{cursor:pointer}
 </header>
 
 <main>
+
 <div class="hero">
 <div class="greeting">TRADING INTELLIGENCE • RISK FIRST</div>
 <h1>Trade with a plan.</h1>
@@ -71,8 +95,10 @@ button{cursor:pointer}
 <button data-page="guard">Discipline Guard</button>
 </nav>
 
+<!-- OVERVIEW -->
 <section id="dashboard" class="page">
 <div class="grid">
+
 <div class="card">
 <div class="label">MARKET ENVIRONMENT</div>
 <div class="value green">Demo mode</div>
@@ -91,6 +117,38 @@ button{cursor:pointer}
 <div class="muted">Recorded observations</div>
 </div>
 
+<!-- PHASE 3 ANALYTICS -->
+<div class="card wide">
+<div class="label">PERFORMANCE INTELLIGENCE</div>
+<h3>Journal analytics</h3>
+
+<div class="statgrid">
+<div class="card">
+<div class="label">WINS</div>
+<div class="value green" id="wins">0</div>
+</div>
+
+<div class="card">
+<div class="label">LOSSES</div>
+<div class="value" id="losses">0</div>
+</div>
+
+<div class="card">
+<div class="label">WIN RATE</div>
+<div class="value gold" id="winRate">—</div>
+</div>
+
+<div class="card">
+<div class="label">BREAK-EVEN</div>
+<div class="value" id="breakeven">0</div>
+</div>
+</div>
+
+<p class="muted" id="statsNote">
+Classify journal entries to see basic statistics. These are descriptive, not predictive.
+</p>
+</div>
+
 <div class="card wide">
 <div class="label">YOUR PROCESS</div>
 <h3>Four checks before a trade</h3>
@@ -101,17 +159,23 @@ button{cursor:pointer}
 </div>
 
 <div class="card wide">
-<div class="alert">Sample interface only. No actual price feed, signal service, or trade execution is connected.</div>
+<div class="alert">
+Sample interface only. No actual price feed, signal service, or trade execution is connected.
+</div>
 <div class="label">DAILY REMINDER</div>
 <h3>Not trading is also a decision.</h3>
 <p class="muted">Avoid revenge trading and never risk money you need for essentials.</p>
 </div>
+
 </div>
 </section>
 
+<!-- MARKET LAB -->
 <section id="lab" class="page hidden">
 <h2 class="section-title">Market Lab</h2>
+
 <div class="card">
+
 <label>Instrument
 <select id="pair">
 <option>EUR/USD</option>
@@ -154,9 +218,12 @@ button{cursor:pointer}
 </div>
 </section>
 
+<!-- RISK CALCULATOR -->
 <section id="risk" class="page hidden">
 <h2 class="section-title">Risk Calculator</h2>
+
 <div class="card">
+
 <label>Account balance (currency units)
 <input type="number" id="balance" value="1000" min="0">
 </label>
@@ -178,24 +245,38 @@ button{cursor:pointer}
 <div class="card" style="margin-top:14px">
 <div class="label">MAX LOSS AT STOP</div>
 <div class="value gold" id="riskOut">—</div>
+
 <div class="label" style="margin-top:8px">Illustrative position size</div>
 <div class="value green" id="sizeOut">—</div>
 </div>
 
-<p class="muted">Position sizing depends on instrument contract specifications, account currency, leverage, and broker rules. Verify before use.</p>
+<p class="muted">
+Position sizing depends on instrument contract specifications, account currency, leverage, and broker rules. Verify before use.
+</p>
 </div>
 </section>
 
+<!-- JOURNAL -->
 <section id="journal" class="page hidden">
 <h2 class="section-title">Trade Journal</h2>
 
 <div class="card">
+
 <label>Instrument
 <input id="jpair" placeholder="e.g. EUR/USD">
 </label>
 
 <label>Setup / observation
 <textarea id="setup" rows="3" placeholder="What did you observe?"></textarea>
+</label>
+
+<label>Trade classification
+<select id="classification">
+<option value="unclassified">Not classified</option>
+<option value="win">Win</option>
+<option value="loss">Loss</option>
+<option value="breakeven">Break-even</option>
+</select>
 </label>
 
 <label>Outcome / reflection
@@ -206,17 +287,24 @@ button{cursor:pointer}
 </div>
 
 <div class="card" style="margin-top:12px">
+
 <div class="row">
 <button class="secondary" onclick="exportJournal()">Export journal</button>
 <button class="secondary" onclick="clearJournal()">Clear journal</button>
 </div>
-<div class="muted" id="storageStatus" style="margin-top:10px">Journal is stored on this device.</div>
+
+<div class="muted" id="storageStatus" style="margin-top:10px">
+Journal is stored on this device.
+</div>
+
 <div id="entries"></div>
 </div>
 </section>
 
+<!-- DISCIPLINE GUARD -->
 <section id="guard" class="page hidden">
 <h2 class="section-title">Discipline Guard</h2>
+
 <div class="card">
 
 <label>Daily loss limit (currency units)
@@ -228,6 +316,7 @@ button{cursor:pointer}
 </label>
 
 <button class="primary" onclick="saveGuard()">Set guardrails</button>
+
 <div id="guardStatus" class="alert">Set your limits before trading.</div>
 
 <label>Losses today
@@ -246,6 +335,7 @@ button{cursor:pointer}
 <div class="foot">
 VELTRIX DIGITAL TECHNOLOGIES · TRADEGUARD prototype · Educational tool, not financial advice.
 </div>
+
 </main>
 
 <script>
@@ -261,9 +351,11 @@ entries=[];
 function persist(){
 try{
 localStorage.setItem(STORE+'_journal',JSON.stringify(entries));
-document.getElementById('storageStatus').textContent='Saved locally on this device · '+entries.length+' record(s)';
+document.getElementById('storageStatus').textContent=
+'Saved locally on this device · '+entries.length+' record(s)';
 }catch(e){
-document.getElementById('storageStatus').textContent='Storage unavailable; export your journal to keep a backup.';
+document.getElementById('storageStatus').textContent=
+'Storage unavailable; export your journal to keep a backup.';
 }
 }
 
@@ -273,11 +365,13 @@ document.getElementById('entries').innerHTML=entries.map((e,i)=>`
 <b>${escapeHtml(e.pair)}</b>
 <div class="label">${escapeHtml(e.date)}</div>
 <p>${escapeHtml(e.setupText)}</p>
+<p><span class="tag">${escapeHtml((e.classification||'unclassified').toUpperCase())}</span></p>
 <p class="muted">${escapeHtml(e.out)}</p>
 <button class="secondary" onclick="deleteEntry(${i})">Delete</button>
 </div>`).join('');
 
 document.getElementById('journalCount').textContent=entries.length;
+renderStats();
 }
 
 function deleteEntry(i){
@@ -288,7 +382,6 @@ renderJournal();
 
 function clearJournal(){
 if(!entries.length)return;
-
 if(confirm('Delete all journal records on this device?')){
 entries=[];
 persist();
@@ -302,9 +395,9 @@ alert('Your journal is empty.');
 return;
 }
 
-let csv='Date,Instrument,Observation,Reflection\n'+
+let csv='Date,Instrument,Classification,Observation,Reflection\n'+
 entries.map(e=>[
-e.date,e.pair,e.setupText,e.out
+e.date,e.pair,e.classification||'unclassified',e.setupText,e.out
 ].map(v=>'"'+String(v||'').replace(/"/g,'""')+'"').join(',')).join('\n');
 
 let blob=new Blob([csv],{type:'text/csv;charset=utf-8'});
@@ -348,26 +441,27 @@ document.getElementById('analysisText').textContent=
 }
 
 function calcRisk(){
-let b=+balance.value;
-let p=+riskPct.value;
-let s=+stop.value;
-let v=+pipValue.value;
+let b=+document.getElementById('balance').value;
+let p=+document.getElementById('riskPct').value;
+let s=+document.getElementById('stop').value;
+let v=+document.getElementById('pipValue').value;
 
 if(!b||!p||!s||!v||p>100){
-riskOut.textContent='Check inputs';
-sizeOut.textContent='—';
+document.getElementById('riskOut').textContent='Check inputs';
+document.getElementById('sizeOut').textContent='—';
 return;
 }
 
 let r=b*p/100;
-riskOut.textContent=r.toFixed(2);
-sizeOut.textContent=(r/(s*v)).toFixed(4);
+document.getElementById('riskOut').textContent=r.toFixed(2);
+document.getElementById('sizeOut').textContent=(r/(s*v)).toFixed(4);
 }
 
 function saveJournal(){
-let pair=jpair.value.trim();
-let setupText=setup.value.trim();
-let out=outcome.value.trim();
+let pair=document.getElementById('jpair').value.trim();
+let setupText=document.getElementById('setup').value.trim();
+let out=document.getElementById('outcome').value.trim();
+let classification=document.getElementById('classification').value;
 
 if(!pair||!setupText){
 alert('Enter an instrument and observation.');
@@ -378,15 +472,35 @@ entries.unshift({
 pair,
 setupText,
 out,
+classification,
 date:new Date().toLocaleString()
 });
 
 persist();
 renderJournal();
 
-jpair.value='';
-setup.value='';
-outcome.value='';
+document.getElementById('jpair').value='';
+document.getElementById('setup').value='';
+document.getElementById('outcome').value='';
+document.getElementById('classification').value='unclassified';
+}
+
+function renderStats(){
+const w=entries.filter(e=>e.classification==='win').length;
+const l=entries.filter(e=>e.classification==='loss').length;
+const b=entries.filter(e=>e.classification==='breakeven').length;
+const decided=w+l;
+
+document.getElementById('wins').textContent=w;
+document.getElementById('losses').textContent=l;
+document.getElementById('breakeven').textContent=b;
+
+document.getElementById('winRate').textContent=
+decided?(w/decided*100).toFixed(1)+'%':'—';
+
+document.getElementById('statsNote').textContent=
+decided?decided+' classified trades · Win rate excludes break-even and unclassified records.':
+'Classify journal entries to see basic statistics. These are descriptive, not predictive.';
 }
 
 function escapeHtml(s){
@@ -400,11 +514,11 @@ return String(s).replace(/[&<>"']/g,c=>({
 }
 
 function saveGuard(){
-let lim=+limit.value;
-let st=+streak.value;
+let lim=+document.getElementById('limit').value;
+let st=+document.getElementById('streak').value;
 
 if(lim<0||st<1){
-guardStatus.textContent='Enter valid positive guardrail values.';
+document.getElementById('guardStatus').textContent='Enter valid positive guardrail values.';
 return;
 }
 
@@ -415,34 +529,39 @@ streak:st
 }));
 }catch(e){}
 
-guardStatus.textContent=`Guardrails saved on this device: daily limit ${lim}; stop after ${st} consecutive losses. Check status below.`;
+document.getElementById('guardStatus').textContent=
+`Guardrails saved on this device: daily limit ${lim}; stop after ${st} consecutive losses. Check status below.`;
 
 checkGuard();
 }
 
 function checkGuard(){
-let l=+limit.value;
-let n=+streak.value;
-let a=+todayLoss.value;
-let c=+currentStreak.value;
+let l=+document.getElementById('limit').value;
+let n=+document.getElementById('streak').value;
+let a=+document.getElementById('todayLoss').value;
+let c=+document.getElementById('currentStreak').value;
 
-guardResult.textContent=(a>=l||c>=n)?
+let stopNow=(a>=l||c>=n);
+
+document.getElementById('guardResult').textContent=stopNow?
 'STOP: Your preset limit has been reached. Step away; do not chase losses.':
 'Within your preset limits so far. Limits are not permission to continue.';
 
-guardResult.style.color=(a>=l||c>=n)?'var(--red)':'var(--green)';
+document.getElementById('guardResult').style.color=
+stopNow?'var(--red)':'var(--green)';
 }
 
 try{
 let g=JSON.parse(localStorage.getItem(STORE+'_guard')||'null');
 if(g){
-limit.value=g.limit;
-streak.value=g.streak;
+document.getElementById('limit').value=g.limit;
+document.getElementById('streak').value=g.streak;
 }
 }catch(e){}
 
 renderJournal();
 calcRisk();
 </script>
+
 </body>
 </html>
