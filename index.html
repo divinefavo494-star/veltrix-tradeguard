@@ -63,6 +63,9 @@ hr{border-color:var(--line)}
 <button class="secondary" onclick="show('guard')">Discipline Guard</button>
 <button class="secondary" onclick="show('calculator')">Risk Calculator</button>
 <button class="secondary" onclick="show('lab')">Market Lab</button>
+<button class="secondary" onclick="show('ai')">
+  AI Intelligence
+</button>
 </nav>
 
 <main>
@@ -192,7 +195,88 @@ hr{border-color:var(--line)}
 <div id="labOutput" style="margin-top:15px"></div>
 </div>
 </section>
+<section id="ai" class="page">
+  <h1>AI Trade Intelligence</h1>
+  <p>Risk-first review. Not live data or a trading signal.</p>
 
+  <div class="card ai-card">
+    <span class="ai-badge">AI PRE-TRADE REVIEW</span>
+
+    <form id="aiForm">
+      <div class="formgrid">
+
+        <div>
+          <label>Instrument *</label>
+          <input id="aiInstrument" placeholder="EURUSD" required>
+        </div>
+
+        <div>
+          <label>Direction</label>
+          <select id="aiDirection">
+            <option>Long</option>
+            <option>Short</option>
+            <option>Not decided</option>
+          </select>
+        </div>
+
+        <div>
+          <label>Timeframe *</label>
+          <input id="aiTimeframe" placeholder="15m, 4H" required>
+        </div>
+
+        <div>
+          <label>Setup *</label>
+          <input id="aiSetup" placeholder="Your setup" required>
+        </div>
+
+        <div>
+          <label>Entry</label>
+          <input id="aiEntry" type="number" step="any">
+        </div>
+
+        <div>
+          <label>Stop</label>
+          <input id="aiStop" type="number" step="any">
+        </div>
+
+        <div>
+          <label>Target</label>
+          <input id="aiTarget" type="number" step="any">
+        </div>
+
+        <div>
+          <label>Account risk %</label>
+          <input id="aiRisk" type="number" step="any">
+        </div>
+
+      </div>
+
+      <label>Additional context</label>
+      <textarea id="aiNotes" rows="4"
+        placeholder="Reasons, context, confirmation rules, uncertainty..."></textarea>
+
+      <button type="submit" id="aiSubmit">
+        Analyze Trade
+      </button>
+
+      <div id="aiStatus" class="ai-status"></div>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>AI Review</h2>
+    <div id="aiResult" class="ai-result">
+      Your analysis will appear here.
+    </div>
+  </div>
+
+  <div class="card">
+    <p>
+      Analysis requests may include up to 50 recent journal entries
+      as behavioral context. Review privacy before use.
+    </p>
+  </div>
+</section>
 </main>
 
 <script>
