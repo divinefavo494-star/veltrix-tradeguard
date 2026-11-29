@@ -687,6 +687,50 @@ return `
 </div>
 `;
  }
+ function getAccountRiskEditor(account){
+const settings=getAccountRiskSettings(account);
+
+return `
+<div class="card" style="margin-top:10px">
+<strong>Account Risk Settings</strong>
+<div style="margin:12px 0">
+<label>
+<input type="checkbox"
+id="riskEnabled_${account.id}"
+${settings.enabled?"checked":""}
+style="width:auto">
+Enable Account Risk Monitoring
+</label>
+</div>
+<div style="margin:12px 0">
+<label>
+<input type="checkbox"
+id="riskEnabled_${account.id}"
+${settings.enabled?"checked":""}
+style="width:auto">
+Enable Account Risk Monitoring
+</label>
+</div>
+
+<label>Risk per trade (%)</label>
+<input type="number" step="0.1" id="riskTrade_${account.id}" value="${settings.riskPerTradePct}">
+
+<label>Daily loss limit (R)</label>
+<input type="number" step="0.1" id="riskDaily_${account.id}" value="${settings.dailyLossLimitR}">
+
+<label>Maximum drawdown (%)</label>
+<input type="number" step="0.1" id="riskDD_${account.id}" value="${settings.maxDrawdownPct}">
+
+<label>Maximum open positions</label>
+<input type="number" id="riskPositions_${account.id}" value="${settings.maxOpenPositions}">
+
+<label>Maximum consecutive losses</label>
+<input type="number" id="riskLosses_${account.id}" value="${settings.maxConsecutiveLosses}">
+
+<button onclick="saveAccountRisk('${account.id}')">Save Risk Settings</button>
+</div>
+`;
+ }
  function renderAccounts(){
 $("connectedCount").textContent=accounts.length;
 
