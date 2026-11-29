@@ -129,6 +129,12 @@ hr{border-color:var(--line)}
 <form id="tradeForm">
 <div class="formgrid">
 <div><label>Date</label><input type="date" id="tradeDate" required></div>
+<div>
+<label>Trading Account</label>
+<select id="tradeAccount">
+<option value="">Unassigned Account</option>
+</select>
+</div>
 <div><label>Instrument</label><input id="instrument" placeholder="e.g. EURUSD, BTCUSD" required></div>
 <div><label>Direction</label><select id="direction"><option>Long</option><option>Short</option></select></div>
 <div><label>Setup / Strategy</label><input id="setup" placeholder="Strategy used"></div>
@@ -886,6 +892,7 @@ const trade={
 id:editingTradeId!==null?editingTradeId:Date.now()+Math.random(),
 date:$("tradeDate").value,
 instrument:$("instrument").value.trim(),
+ accountId:$("tradeAccount").value||null,
 direction:$("direction").value,
 setup:$("setup").value.trim(),
 outcome:$("outcome").value,
@@ -901,6 +908,7 @@ const duplicate=trades.some(t=>
 t.id!==editingTradeId&&
 normalize(t.date)===normalize(trade.date)&&
 normalize(t.instrument)===normalize(trade.instrument)&&
+ String(t.accountId||"")===String(trade.accountId||"")&&
 normalize(t.direction)===normalize(trade.direction)&&
 normalize(t.setup)===normalize(trade.setup)&&
 normalize(t.outcome)===normalize(trade.outcome)&&
@@ -936,6 +944,7 @@ if(!t)return;
 editingTradeId=id;
 $("tradeDate").value=t.date||"";
 $("instrument").value=t.instrument||"";
+ $("tradeAccount").value=t.accountId||"";
 $("direction").value=t.direction||"";
 $("setup").value=t.setup||"";
 $("outcome").value=t.outcome||"";
@@ -954,6 +963,7 @@ function cancelEdit(){
 editingTradeId=null;
 $("tradeForm").reset();
 $("tradeDate").value=new Date().toISOString().slice(0,10);
+ $("tradeAccount").value="";
 $("tradeSubmit").textContent="Save Trade";
 $("cancelEdit").style.display="none";
 }
@@ -1195,7 +1205,7 @@ const rText=get("r");
 const pnlText=get("net p/l");
 const followed=get("followed plan").toLowerCase();
 const notes=get("notes");
-
+const accountLabel=get("account");
 const r=rText===""?null:Number(rText);
 const pnl=pnlText===""?null:Number(pnlText);
 
@@ -1214,6 +1224,7 @@ continue;
 }
 
 imported.push({
+ accountId:accounts.find(a=>String(a.label||"").trim().toLowerCase()===String(accountLabel||"").trim().toLowerCase())?.id||null,
 id:Date.now()+Math.random(),
 date,instrument,direction,setup,outcome,
 r,pnl,followed,notes
@@ -1223,6 +1234,7 @@ r,pnl,followed,notes
 const same=(a,b)=>
 (a.date||"")===(b.date||"")&&
 (a.instrument||"").trim().toLowerCase()===(b.instrument||"").trim().toLowerCase()&&
+ String(a.accountId||"")===String(b.accountId||"")&&
 (a.direction||"").trim().toLowerCase()===(b.direction||"").trim().toLowerCase()&&
 (a.setup||"").trim().toLowerCase()===(b.setup||"").trim().toLowerCase()&&
 (a.outcome||"").trim().toLowerCase()===(b.outcome||"").trim().toLowerCase()&&
@@ -1278,8 +1290,8 @@ reader.readAsText(file);
 function exportCSV(){
 if(!trades.length){alert("No trades to export.");return}
 
-const headers=["Date","Instrument","Direction","Setup","Outcome","R","Net P/L","Followed Plan","Notes"];
-const rows=trades.map(t=>[t.date,t.instrument,t.direction,t.setup,t.outcome,t.r,t.pnl,t.followed,t.notes]);
+const headers=["Date","Instrument","Account","Direction","Setup","Outcome","R","Net P/L","Followed Plan","Notes"];
+const rows=trades.map(t=>[t.date,t.instrument,(accounts.find(a=>String(a.id)===String(t.accountId))?.label||t.accountId||""),t.direction,t.setup,t.outcome,t.r,t.pnl,t.followed,t.notes]);
 const csv=[headers,...rows].map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n");
 const blob=new Blob([csv],{type:"text/csv;charset=utf-8"});
 const url=URL.createObjectURL(blob);
@@ -1555,8 +1567,27 @@ $("intelSummary").innerHTML=`
 <p>Live monitoring is not yet connected to a broker data source.</p>
 <p>Automated execution remains disabled by default.</p>
 `;
- } 
-function renderAll(){
+} 
+function renderTradeAccountOptions(){
+  const select=$("tradeAccount");
+  if(!select)return;
+
+  const current=select.value;
+  select.innerHTML='<option value="">Unassigned Account</option>';
+
+  accounts.forEach(a=>{
+    const option=document.createElement("option");
+    option.value=a.id;
+    option.textContent=a.label||a.platform||"Trading Account";
+    select.appendChild(option);
+  });
+
+  if(accounts.some(a=>String(a.id)===current)){
+    select.value=current;
+  }
+}
+ function renderAll(){
+  renderTradeAccountOptions();
 renderStats();
 renderJournal();
 renderCalendar();
