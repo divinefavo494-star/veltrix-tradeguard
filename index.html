@@ -92,6 +92,29 @@ hr{border-color:var(--line)}
 <p class="small">Cumulative recorded R across your journal entries.</p>
 </div>
 
+<div class="card">
+<h2>Drawdown Intelligence</h2>
+<div class="grid">
+<div class="card">
+<div class="label">Peak Performance</div>
+<div class="metric green" id="peakR">0R</div>
+</div>
+<div class="card">
+<div class="label">Current Drawdown</div>
+<div class="metric red" id="currentDD">0R</div>
+</div>
+<div class="card">
+<div class="label">Maximum Drawdown</div>
+<div class="metric red" id="maxDD">0R</div>
+</div>
+<div class="card">
+<div class="label">Recovery Status</div>
+<div class="metric" id="recoveryStatus">At Peak</div>
+</div>
+</div>
+<p class="small">Drawdown calculations are based on recorded R values in your journal, not live broker equity.</p>
+</div>
+
 <div class="card"><h2>Performance Summary</h2><div id="summary"></div></div>
 </section>
 
@@ -383,7 +406,61 @@ const planTrades=trades.filter(t=>t.followed==="yes");
 const compliance=trades.length?planTrades.length/trades.length*100:0;
 return{rs,wins,losses,zero,totalR,grossWin,grossLoss,pf,expectancy,avgW,avgL,winRate,classified,outcomeWins,compliance};
 }
+function renderDrawdown(){
+const metrics={
+peak:$("peakR"),
+current:$("currentDD"),
+max:$("maxDD"),
+status:$("recoveryStatus")
+};
 
+if(!metrics.peak||!metrics.current||!metrics.max||!metrics.status)return;
+
+const validTrades=trades
+.map((t,index)=>({t,index}))
+.filter(x=>x.t.r!==null&&Number.isFinite(x.t.r))
+.sort((a,b)=>{
+const dateA=String(a.t.date||"");
+const dateB=String(b.t.date||"");
+return dateA.localeCompare(dateB)||a.index-b.index;
+});
+
+let cumulative=0;
+let peak=0;
+let maxDrawdown=0;
+
+for(const item of validTrades){
+cumulative+=item.t.r;
+
+if(cumulative>peak){
+peak=cumulative;
+}
+
+const drawdown=cumulative-peak;
+
+if(drawdown<maxDrawdown){
+maxDrawdown=drawdown;
+}
+}
+
+const currentDrawdown=cumulative-peak;
+
+metrics.peak.textContent=peak.toFixed(2)+"R";
+metrics.current.textContent=currentDrawdown.toFixed(2)+"R";
+metrics.max.textContent=maxDrawdown.toFixed(2)+"R";
+
+if(validTrades.length===0||currentDrawdown===0){
+metrics.status.textContent="At Peak";
+metrics.status.className="metric green";
+}else{
+metrics.status.textContent="In Drawdown";
+metrics.status.className="metric red";
+}
+
+metrics.current.className="metric "+(currentDrawdown===0?"green":"red");
+metrics.max.className="metric "+(maxDrawdown===0?"green":"red");
+metrics.peak.className="metric green";
+}
 function renderStats(){
 const s=getStats();
 $("totalTrades").textContent=trades.length;
@@ -407,6 +484,7 @@ $("summary").innerHTML=`
 <p>Trades partially following plan: <b>${trades.filter(t=>t.followed==="partial").length}</b></p>
 <p>Trades not following plan: <b>${trades.filter(t=>t.followed==="no").length}</b></p>`;
 drawCurve();
+renderDrawdown();
 }
 
 function renderJournal(){
