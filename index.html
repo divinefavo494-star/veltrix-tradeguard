@@ -610,6 +610,16 @@ status:normalized.connection.status==="connected"
 :"Profile Only"
 };
 }
+ function getReadinessBadge(account){
+const readiness=getAccountReadiness(account);
+
+return `
+<div class="small" style="margin-top:8px">
+<strong>Readiness: ${readiness.score}%</strong>
+<span class="muted">(${readiness.status})</span>
+</div>
+`;
+ }
 function renderAccounts(){
 $("connectedCount").textContent=accounts.length;
 
