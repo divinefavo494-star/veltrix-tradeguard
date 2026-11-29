@@ -514,7 +514,10 @@ const ACCOUNTS_KEY="veltrix_tradeguard_v2_accounts";
 let accounts=JSON.parse(localStorage.getItem(ACCOUNTS_KEY)||"[]");
 
 function saveAccounts(){
- function normalizeAccount(account){
+localStorage.setItem(ACCOUNTS_KEY,JSON.stringify(accounts));
+}
+
+function normalizeAccount(account){
 return {
 accountId:account.id,
 platform:account.platform,
@@ -554,8 +557,6 @@ monitoring:false
 
 function getUnifiedAccounts(){
 return accounts.map(normalizeAccount);
-} 
-localStorage.setItem(ACCOUNTS_KEY,JSON.stringify(accounts));
 }
 
 function renderAccounts(){
@@ -1207,7 +1208,6 @@ alert("Account profile added.");
 function renderIntelligence(){
 
 const data=getUnifiedAccounts();
-
 $("intelTotal").textContent=data.length;
 
 $("intelDemo").textContent=
