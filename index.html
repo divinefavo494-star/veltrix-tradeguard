@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>VELTRIX TRADEGUARD</title>
 <style>
-:root{--bg:#07110d;--panel:#101b15;--panel2:#15231b;--green:#16a34a;--gold:#d4af37;--white:#f5f7f5;--muted:#94a39a;--red:#ef4444;--line:#26372d}
+:root{--bg:#07110d;--panel:#101b15;--green:#16a34a;--gold:#d4af37;--white:#f5f7f5;--muted:#94a39a;--red:#ef4444;--line:#26372d}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif}
 header{padding:20px;border-bottom:1px solid var(--line);background:#0b1510;position:sticky;top:0;z-index:10}
-.brand{font-size:22px;font-weight:800;letter-spacing:2px}.brand span{color:var(--gold)}
+.brand{font-size:22px;font-weight:800;letter-spacing:2px}
+.brand span{color:var(--gold)}
 header small{color:var(--muted)}
 nav{display:flex;gap:8px;overflow:auto;padding:12px;background:#0b1510;position:sticky;top:74px;z-index:9}
 nav button{white-space:nowrap}
@@ -26,9 +27,7 @@ p{color:var(--muted);line-height:1.6}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 .card{background:var(--panel);border:1px solid var(--line);padding:17px;border-radius:15px;margin-bottom:15px}
 .metric{font-size:30px;font-weight:800;margin-top:10px}
-.metric.gold{color:var(--gold)}
-.metric.green{color:#4ade80}
-.metric.red{color:#f87171}
+.metric.gold{color:var(--gold)}.metric.green{color:#4ade80}.metric.red{color:#f87171}
 .label{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
 input,select,textarea{width:100%;padding:12px;background:#0b1510;border:1px solid var(--line);border-radius:8px;color:white;margin:6px 0 12px}
 label{font-size:13px;color:var(--muted)}
@@ -54,10 +53,12 @@ hr{border-color:var(--line)}
 </style>
 </head>
 <body>
+
 <header>
 <div class="brand">VELTRIX <span>TRADEGUARD</span></div>
 <small>Trading Risk Intelligence &amp; Discipline System</small>
 </header>
+
 <nav>
 <button class="secondary" onclick="show('overview')">Overview</button>
 <button class="secondary" onclick="show('journal')">Trade Journal</button>
@@ -67,10 +68,13 @@ hr{border-color:var(--line)}
 <button class="secondary" onclick="show('lab')">Market Lab</button>
 <button class="secondary" onclick="show('ai')">AI Intelligence</button>
 </nav>
+
 <main>
+
 <section id="overview" class="page active">
 <h1>Performance Intelligence</h1>
 <p>Measure your trading performance. Review your decisions. Protect your capital.</p>
+
 <div class="grid">
 <div class="card"><div class="label">Total Trades</div><div class="metric" id="totalTrades">0</div></div>
 <div class="card"><div class="label">Win Rate</div><div class="metric green" id="winRate">0%</div></div>
@@ -81,13 +85,24 @@ hr{border-color:var(--line)}
 <div class="card"><div class="label">Average Loss</div><div class="metric red" id="avgLoss">0R</div></div>
 <div class="card"><div class="label">Plan Compliance</div><div class="metric" id="compliance">0%</div></div>
 </div>
-<div class="card"><h2>Cumulative R Performance</h2><canvas id="curve"></canvas><p class="small">Cumulative recorded R across your journal entries.</p></div>
+
+<div class="card">
+<h2>Cumulative R Performance</h2>
+<canvas id="curve"></canvas>
+<p class="small">Cumulative recorded R across your journal entries.</p>
+</div>
+
 <div class="card"><h2>Performance Summary</h2><div id="summary"></div></div>
 </section>
+
 <section id="journal" class="page">
-<h1>Trade Journal</h1><p>Record trades and review execution, outcomes and discipline.</p>
-<div class="card"><h2>Record a Trade</h2>
-<form id="tradeForm"><div class="formgrid">
+<h1>Trade Journal</h1>
+<p>Record trades and review execution, outcomes and discipline.</p>
+
+<div class="card">
+<h2>Record a Trade</h2>
+<form id="tradeForm">
+<div class="formgrid">
 <div><label>Date</label><input type="date" id="tradeDate" required></div>
 <div><label>Instrument</label><input id="instrument" placeholder="e.g. EURUSD, BTCUSD" required></div>
 <div><label>Direction</label><select id="direction"><option>Long</option><option>Short</option></select></div>
@@ -96,23 +111,95 @@ hr{border-color:var(--line)}
 <div><label>Outcome (R)</label><input type="number" step="0.01" id="rValue" placeholder="e.g. 2 or -1"></div>
 <div><label>Net P/L (optional)</label><input type="number" step="0.01" id="pnl" placeholder="Amount"></div>
 <div><label>Followed trading plan?</label><select id="followed"><option value="yes">Yes</option><option value="no">No</option><option value="partial">Partially</option></select></div>
-</div><label>Notes</label><textarea id="notes" rows="3" placeholder="Reason for entry, execution, mistakes, observations..."></textarea><button type="submit">Save Trade</button></form></div>
-<div class="card"><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="gold" onclick="exportCSV()">Export CSV</button><button class="danger" onclick="clearJournal()">Clear Journal</button></div></div>
-<div class="card"><h2>Trade Records</h2><div class="tablewrap"><table>
-<thead><tr><th>Date</th><th>Instrument</th><th>Direction</th><th>Setup</th><th>Outcome</th><th>R</th><th>P/L</th><th>Plan</th><th>Notes</th><th>Delete</th></tr></thead><tbody id="tradeRows"></tbody></table></div></div>
+</div>
+<label>Notes</label>
+<textarea id="notes" rows="3" placeholder="Reason for entry, execution, mistakes, observations..."></textarea>
+<button type="submit">Save Trade</button>
+</form>
+</div>
+
+<div class="card">
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<button class="gold" onclick="exportCSV()">Export CSV</button>
+<button class="secondary" onclick="document.getElementById('csvImport').click()">Import / Restore CSV</button>
+<input id="csvImport" type="file" accept=".csv,text/csv" style="display:none" onchange="importCSV(this)">
+<button class="danger" onclick="clearJournal()">Clear Journal</button>
+</div>
+<p class="small">Restore a TradeGuard CSV backup. Import merges records and skips duplicates.</p>
+</div>
+
+<div class="card">
+<h2>Trade Records</h2>
+<div class="tablewrap">
+<table>
+<thead>
+<tr><th>Date</th><th>Instrument</th><th>Direction</th><th>Setup</th><th>Outcome</th><th>R</th><th>P/L</th><th>Plan</th><th>Notes</th><th>Delete</th></tr>
+</thead>
+<tbody id="tradeRows"></tbody>
+</table>
+</div>
+</div>
 </section>
-<section id="calendar" class="page"><h1>Trading Activity Calendar</h1><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><button class="secondary" onclick="changeMonth(-1)">Previous</button><h2 id="monthTitle"></h2><button class="secondary" onclick="changeMonth(1)">Next</button></div><div class="calendar" id="calendarGrid"></div></div></section>
-<section id="guard" class="page"><h1>Discipline Guard</h1><p>Configure personal risk and behavior limits. These are reminders and self-monitoring tools, not broker-side controls.</p>
-<div class="card"><h2>Guardrail Settings</h2><div class="formgrid">
-<div><label>Maximum trades per day</label><input type="number" id="maxTrades" min="1"></div><div><label>Daily loss limit (R)</label><input type="number" id="dailyLimit" step="0.1"></div><div><label>Maximum consecutive losses</label><input type="number" id="maxLosses" min="1"></div></div><button onclick="saveGuard()">Save Guardrails</button></div>
-<div class="card"><h2>Today's Guard Status</h2><div id="guardStatus"></div></div></section>
-<section id="calculator" class="page"><h1>Risk Calculator</h1><p>Illustrative position-sizing calculator. Verify pip values, contract specifications and broker calculations before placing a trade.</p>
-<div class="card"><div class="formgrid"><div><label>Account balance</label><input type="number" id="balance" value="1000"></div><div><label>Risk percentage (%)</label><input type="number" id="riskPct" value="1" step="0.1"></div><div><label>Stop-loss distance (points/pips)</label><input type="number" id="stopDistance" value="20"></div><div><label>Value per point per unit (account currency)</label><input type="number" id="pointValue" value="1" step="0.01"></div></div><button onclick="calculateRisk()">Calculate</button><div id="riskResult" class="notice" style="margin-top:15px">Enter values and calculate.</div></div></section>
-<section id="lab" class="page"><h1>Market Lab</h1><p>Simulation and educational market-analysis environment. This module does not provide real-time data, trading signals or forecasts.</p><div class="card"><h2>Sample Market Data</h2><button onclick="generateLab()">Generate Simulation</button><div id="labOutput" style="margin-top:15px"></div></div></section>
+
+<section id="calendar" class="page">
+<h1>Trading Activity Calendar</h1>
+<div class="card">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+<button class="secondary" onclick="changeMonth(-1)">Previous</button>
+<h2 id="monthTitle"></h2>
+<button class="secondary" onclick="changeMonth(1)">Next</button>
+</div>
+<div class="calendar" id="calendarGrid"></div>
+</div>
+</section>
+
+<section id="guard" class="page">
+<h1>Discipline Guard</h1>
+<p>Configure personal risk and behavior limits. These are reminders and self-monitoring tools, not broker-side controls.</p>
+<div class="card">
+<h2>Guardrail Settings</h2>
+<div class="formgrid">
+<div><label>Maximum trades per day</label><input type="number" id="maxTrades" min="1"></div>
+<div><label>Daily loss limit (R)</label><input type="number" id="dailyLimit" step="0.1"></div>
+<div><label>Maximum consecutive losses</label><input type="number" id="maxLosses" min="1"></div>
+</div>
+<button onclick="saveGuard()">Save Guardrails</button>
+</div>
+<div class="card"><h2>Today's Guard Status</h2><div id="guardStatus"></div></div>
+</section>
+
+<section id="calculator" class="page">
+<h1>Risk Calculator</h1>
+<p>Illustrative position-sizing calculator. Verify pip values, contract specifications and broker calculations before placing a trade.</p>
+<div class="card">
+<div class="formgrid">
+<div><label>Account balance</label><input type="number" id="balance" value="1000"></div>
+<div><label>Risk percentage (%)</label><input type="number" id="riskPct" value="1" step="0.1"></div>
+<div><label>Stop-loss distance (points/pips)</label><input type="number" id="stopDistance" value="20"></div>
+<div><label>Value per point per unit (account currency)</label><input type="number" id="pointValue" value="1" step="0.01"></div>
+</div>
+<button onclick="calculateRisk()">Calculate</button>
+<div id="riskResult" class="notice" style="margin-top:15px">Enter values and calculate.</div>
+</div>
+</section>
+
+<section id="lab" class="page">
+<h1>Market Lab</h1>
+<p>Simulation and educational market-analysis environment. This module does not provide real-time data, trading signals or forecasts.</p>
+<div class="card">
+<h2>Sample Market Data</h2>
+<button onclick="generateLab()">Generate Simulation</button>
+<div id="labOutput" style="margin-top:15px"></div>
+</div>
+</section>
+
 <section id="ai" class="page">
-<h1>AI Trade Intelligence</h1><p>Risk-first review. Not live data or a trading signal.</p>
-<div class="card ai-card"><span class="ai-badge">AI PRE-TRADE REVIEW</span>
-<form id="aiForm"><div class="formgrid">
+<h1>AI Trade Intelligence</h1>
+<p>Risk-first review. Not live data or a trading signal.</p>
+<div class="card ai-card">
+<span class="ai-badge">AI PRE-TRADE REVIEW</span>
+<form id="aiForm">
+<div class="formgrid">
 <div><label>Instrument *</label><input id="aiInstrument" placeholder="EURUSD" required></div>
 <div><label>Direction</label><select id="aiDirection"><option>Long</option><option>Short</option><option>Not decided</option></select></div>
 <div><label>Timeframe *</label><input id="aiTimeframe" placeholder="15m, 4H" required></div>
@@ -122,14 +209,18 @@ hr{border-color:var(--line)}
 <div><label>Target</label><input id="aiTarget" type="number" step="any"></div>
 <div><label>Account risk %</label><input id="aiRisk" type="number" step="any"></div>
 </div>
-<label>Additional context</label><textarea id="aiNotes" rows="4" placeholder="Reasons, context, confirmation rules, uncertainty..."></textarea>
+<label>Additional context</label>
+<textarea id="aiNotes" rows="4" placeholder="Reasons, context, confirmation rules, uncertainty..."></textarea>
 <button type="submit" id="aiSubmit">Analyze Trade</button>
 <div id="aiStatus" class="ai-status"></div>
-</form></div>
+</form>
+</div>
 <div class="card"><h2>AI Review</h2><div id="aiResult" class="ai-result">Your analysis will appear here.</div></div>
 <div class="card"><p>Analysis requests may include up to 50 recent journal entries as behavioral context. Review privacy before use.</p></div>
 </section>
+
 </main>
+
 <script>
 const JOURNAL_KEY="veltrix_tradeguard_v2_journal";
 const GUARD_KEY="veltrix_tradeguard_v2_guard";
@@ -184,6 +275,7 @@ pnl:$("pnl").value===""?null:+$("pnl").value,
 followed:$("followed").value,
 notes:$("notes").value.trim()
 };
+
 const normalize=value=>String(value??"").trim().toLowerCase();
 const duplicate=trades.some(t=>
 normalize(t.date)===normalize(trade.date)&&
@@ -195,7 +287,9 @@ t.r===trade.r&&t.pnl===trade.pnl&&
 normalize(t.followed)===normalize(trade.followed)&&
 normalize(t.notes)===normalize(trade.notes)
 );
+
 if(duplicate&&!confirm("This appears to be an identical trade already in your journal. Save another copy anyway?"))return;
+
 trades.push(trade);
 saveTrades();
 this.reset();
@@ -259,8 +353,7 @@ $("summary").innerHTML=`
 <p>Gross loss in R: <b>${s.grossLoss.toFixed(2)}R</b></p>
 <p>Trades following plan: <b>${trades.filter(t=>t.followed==="yes").length}</b></p>
 <p>Trades partially following plan: <b>${trades.filter(t=>t.followed==="partial").length}</b></p>
-<p>Trades not following plan: <b>${trades.filter(t=>t.followed==="no").length}</b></p>
-`;
+<p>Trades not following plan: <b>${trades.filter(t=>t.followed==="no").length}</b></p>`;
 drawCurve();
 }
 
@@ -277,8 +370,7 @@ $("tradeRows").innerHTML=trades.slice().reverse().map(t=>`
 <td>${escapeHTML(t.followed)}</td>
 <td>${escapeHTML(t.notes||"-")}</td>
 <td><button class="danger" onclick="deleteTrade(${t.id})">X</button></td>
-</tr>
-`).join("");
+</tr>`).join("");
 }
 
 function escapeHTML(value){
@@ -303,6 +395,7 @@ ctx.fillStyle="#94a39a";ctx.font="14px Arial";
 ctx.fillText("Record trades with R values to view performance.",20,30);
 return;
 }
+
 const values=[];let cum=0;
 rs.forEach(r=>{cum+=r;values.push(cum)});
 const min=Math.min(0,...values),max=Math.max(0,...values);
@@ -327,15 +420,158 @@ ctx.fillText("Cumulative R",pad,15);
 ctx.fillText(values[values.length-1].toFixed(2)+"R",w-pad-40,15);
 }
 
+/* CSV IMPORT AND RESTORE */
+
+function parseTradeGuardCSV(text){
+const rows=[];
+let row=[],field="",quoted=false;
+
+for(let i=0;i<text.length;i++){
+const c=text[i];
+
+if(quoted){
+if(c==='"'&&text[i+1]==='"'){field+='"';i++;}
+else if(c==='"')quoted=false;
+else field+=c;
+}else{
+if(c==='"')quoted=true;
+else if(c===","){row.push(field);field="";}
+else if(c==="\n"){row.push(field);rows.push(row);row=[];field="";}
+else if(c!=="\r")field+=c;
+}
+}
+
+row.push(field);
+if(row.some(v=>v!==""))rows.push(row);
+return rows;
+}
+
+function importCSV(input){
+const file=input.files&&input.files[0];
+if(!file)return;
+
+const reader=new FileReader();
+
+reader.onload=function(){
+try{
+const rows=parseTradeGuardCSV(String(reader.result||""));
+if(rows.length<2)throw new Error("The CSV has no trade records.");
+
+const headers=rows[0].map(h=>h.trim().toLowerCase());
+const required=["date","instrument","direction","setup","outcome","r","net p/l","followed plan","notes"];
+
+if(!required.every(h=>headers.includes(h)))
+throw new Error("This CSV does not have the expected TradeGuard headers.");
+
+const idx=h=>headers.indexOf(h);
+const imported=[];
+let invalid=0;
+
+for(let i=1;i<rows.length;i++){
+const row=rows[i];
+if(!row.some(v=>String(v).trim()!==""))continue;
+
+const get=h=>(row[idx(h)]||"").trim();
+const date=get("date");
+const instrument=get("instrument");
+const direction=get("direction");
+const setup=get("setup");
+const outcome=get("outcome").toLowerCase();
+const rText=get("r");
+const pnlText=get("net p/l");
+const followed=get("followed plan").toLowerCase();
+const notes=get("notes");
+
+const r=rText===""?null:Number(rText);
+const pnl=pnlText===""?null:Number(pnlText);
+
+const validDate=/^\d{4}-\d{2}-\d{2}$/.test(date)&&
+!isNaN(Date.parse(date));
+
+if(!validDate||
+!instrument||
+!["Long","Short"].includes(direction)||
+!["win","loss","breakeven","unclassified"].includes(outcome)||
+!["yes","no","partial"].includes(followed)||
+(r!==null&&!Number.isFinite(r))||
+(pnl!==null&&!Number.isFinite(pnl))){
+invalid++;
+continue;
+}
+
+imported.push({
+id:Date.now()+Math.random(),
+date,instrument,direction,setup,outcome,
+r,pnl,followed,notes
+});
+}
+
+const same=(a,b)=>
+(a.date||"")===(b.date||"")&&
+(a.instrument||"").trim().toLowerCase()===(b.instrument||"").trim().toLowerCase()&&
+(a.direction||"").trim().toLowerCase()===(b.direction||"").trim().toLowerCase()&&
+(a.setup||"").trim().toLowerCase()===(b.setup||"").trim().toLowerCase()&&
+(a.outcome||"").trim().toLowerCase()===(b.outcome||"").trim().toLowerCase()&&
+(a.r??null)===(b.r??null)&&
+(a.pnl??null)===(b.pnl??null)&&
+(a.followed||"").trim().toLowerCase()===(b.followed||"").trim().toLowerCase()&&
+(a.notes||"").trim().toLowerCase()===(b.notes||"").trim().toLowerCase();
+
+let skipped=0;
+const additions=[];
+
+for(const t of imported){
+if(trades.some(existing=>same(existing,t))||
+additions.some(existing=>same(existing,t))){
+skipped++;
+}else{
+additions.push(t);
+}
+}
+
+if(!additions.length){
+alert("No new trades to import. All records were duplicates or invalid.");
+return;
+}
+
+if(!confirm("Import "+additions.length+" new trades? Existing journal records will be preserved."))return;
+
+trades.push(...additions);
+saveTrades();
+renderAll();
+
+alert("Import complete!\nImported: "+additions.length+
+"\nDuplicates skipped: "+skipped+
+"\nInvalid records: "+invalid);
+
+}catch(err){
+alert("Import failed: "+err.message);
+}finally{
+input.value="";
+}
+};
+
+reader.onerror=function(){
+alert("Could not read the CSV file.");
+input.value="";
+};
+
+reader.readAsText(file);
+}
+
+/* CSV EXPORT */
+
 function exportCSV(){
 if(!trades.length){alert("No trades to export.");return}
+
 const headers=["Date","Instrument","Direction","Setup","Outcome","R","Net P/L","Followed Plan","Notes"];
 const rows=trades.map(t=>[t.date,t.instrument,t.direction,t.setup,t.outcome,t.r,t.pnl,t.followed,t.notes]);
 const csv=[headers,...rows].map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n");
 const blob=new Blob([csv],{type:"text/csv;charset=utf-8"});
 const url=URL.createObjectURL(blob);
 const a=document.createElement("a");
-a.href=url;a.download="veltrix-tradeguard-journal.csv";
+a.href=url;
+a.download="veltrix-tradeguard-journal.csv";
 a.click();
 URL.revokeObjectURL(url);
 }
@@ -352,10 +588,9 @@ $("monthTitle").textContent=calDate.toLocaleDateString(undefined,{month:"long",y
 const first=new Date(year,month,1).getDay();
 const count=new Date(year,month+1,0).getDate();
 grid.innerHTML="";
-["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].forEach(d=>{
-grid.innerHTML+=`<div class="dayhead">${d}</div>`;
-});
+["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].forEach(d=>grid.innerHTML+=`<div class="dayhead">${d}</div>`);
 for(let i=0;i<first;i++)grid.innerHTML+=`<div class="day"></div>`;
+
 for(let d=1;d<=count;d++){
 const date=year+"-"+String(month+1).padStart(2,"0")+"-"+String(d).padStart(2,"0");
 const list=trades.filter(t=>t.date===date);
@@ -372,14 +607,17 @@ const todayTrades=trades.filter(t=>t.date===today);
 const rs=todayTrades.filter(t=>t.r!==null).map(t=>t.r);
 const totalR=rs.reduce((a,b)=>a+b,0);
 let consecutive=0;
+
 for(let i=rs.length-1;i>=0;i--){
 if(rs[i]<0)consecutive++;
 else break;
 }
+
 const warnings=[];
 if(todayTrades.length>=guard.maxTrades)warnings.push("Maximum daily trade count reached.");
 if(totalR<=-guard.dailyLimit)warnings.push("Daily loss limit reached or exceeded.");
 if(consecutive>=guard.maxLosses)warnings.push("Consecutive loss limit reached.");
+
 $("guardStatus").innerHTML=`
 <p>Today's trades: <b>${todayTrades.length}/${guard.maxTrades}</b></p>
 <p>Today's recorded R: <b>${totalR.toFixed(2)}R</b></p>
@@ -393,12 +631,15 @@ const balance=+$("balance").value;
 const pct=+$("riskPct").value;
 const distance=+$("stopDistance").value;
 const point=+$("pointValue").value;
+
 if(balance<=0||pct<=0||distance<=0||point<=0){
 $("riskResult").textContent="Please enter valid positive numbers.";
 return;
 }
+
 const riskMoney=balance*pct/100;
 const size=riskMoney/(distance*point);
+
 $("riskResult").innerHTML=`
 <b>Risk amount:</b> ${riskMoney.toFixed(2)}<br>
 <b>Illustrative position size:</b> ${size.toFixed(4)} units<br>
@@ -411,6 +652,7 @@ const assets=["EUR/USD","GBP/USD","USD/JPY","BTC/USD","ETH/USD","XAU/USD"];
 const asset=assets[Math.floor(Math.random()*assets.length)];
 const movement=(Math.random()*2-1)*2;
 const volatility=Math.random()*100;
+
 $("labOutput").innerHTML=`
 <div class="grid">
 <div class="card"><div class="label">Simulated Instrument</div><div class="metric">${asset}</div></div>
@@ -419,6 +661,8 @@ $("labOutput").innerHTML=`
 </div>
 <div class="notice">This is randomly generated demonstration data. It is not a real market quote, signal or forecast.</div>`;
 }
+
+/* AI ANALYSIS */
 
 document.getElementById("aiForm").addEventListener("submit",async function(e){
 e.preventDefault();
