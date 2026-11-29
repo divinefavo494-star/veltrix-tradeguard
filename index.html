@@ -1249,6 +1249,14 @@ const account={
 id:Date.now()+Math.random(),
  createdAt:new Date().toISOString(),
 updatedAt:new Date().toISOString(),
+ riskSettings:{
+riskPerTradePct:1,
+dailyLossLimitR:3,
+maxDrawdownPct:10,
+maxOpenPositions:3,
+maxConsecutiveLosses:3,
+enabled:false
+},
 platform:$("accountPlatform").value,
 label:$("accountLabel").value.trim(),
 type:$("accountType").value,
