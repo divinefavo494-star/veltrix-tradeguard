@@ -519,6 +519,8 @@ localStorage.setItem(ACCOUNTS_KEY,JSON.stringify(accounts));
 
 function normalizeAccount(account){
 return {
+ schemaVersion:1,
+recordType:"trading_account",
 accountId:account.id,
  providerId:account.platform.toLowerCase().replace(/\s+/g,"_"),
 accountLabel:account.label,
