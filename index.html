@@ -722,13 +722,53 @@ Enable Account Risk Monitoring
 </div>
 `;
  }
+ function saveAccountRisk(accountId){
+const riskPerTradePct=Number($(`riskTrade_${accountId}`).value);
+const dailyLossLimitR=Number($(`riskDaily_${accountId}`).value);
+const maxDrawdownPct=Number($(`riskDD_${accountId}`).value);
+const maxOpenPositions=Number($(`riskPositions_${accountId}`).value);
+const maxConsecutiveLosses=Number($(`riskLosses_${accountId}`).value);
+const enabled=$(`riskEnabled_${accountId}`).checked;
+
+if(
+riskPerTradePct<=0||
+dailyLossLimitR<=0||
+maxDrawdownPct<=0||
+maxOpenPositions<=0||
+maxConsecutiveLosses<=0
+){
+alert("All risk values must be greater than zero.");
+return;
+}
+
+const account=accounts.find(a=>a.id==accountId);
+
+if(!account){
+alert("Account not found.");
+return;
+}
+
+account.riskSettings={
+riskPerTradePct,
+dailyLossLimitR,
+maxDrawdownPct,
+maxOpenPositions,
+maxConsecutiveLosses,
+enabled
+};
+
+saveAccounts();
+renderAccounts();
+
+alert("Account risk settings saved successfully.");
+ }
  function renderAccounts(){
 $("connectedCount").textContent=accounts.length;
 
 $("accountRows").innerHTML=accounts.map(a=>`
 <tr>
 <td>${escapeHTML(a.platform)}</td>
-<td>${escapeHTML(a.label)}${getReadinessBadge(a)}${getAccountRiskBadge(a)}</td>
+<td>${escapeHTML(a.label)}${getReadinessBadge(a)}${getAccountRiskBadge(a)}${getAccountRiskEditor(a)}</td>
 <td>${escapeHTML(a.type)}</td>
 <td>${escapeHTML(a.currency)}</td>
 <td><span class="tag">Profile Only</span></td>
