@@ -573,7 +573,43 @@ execution:false
 function getUnifiedAccounts(){
 return accounts.map(normalizeAccount);
 }
+function getAccountReadiness(account){
+const normalized=normalizeAccount(account);
 
+const checks=[
+{
+name:"Profile configured",
+passed:!!normalized.accountLabel&&!!normalized.platform
+},
+{
+name:"Account type identified",
+passed:!!normalized.accountType
+},
+{
+name:"Currency identified",
+passed:!!normalized.baseCurrency
+},
+{
+name:"Permissions secured",
+passed:normalized.permissions.readOnly===true&&normalized.permissions.tradingEnabled===false
+},
+{
+name:"Live connection",
+passed:normalized.connection.status==="connected"
+}
+];
+
+const completed=checks.filter(check=>check.passed).length;
+
+return {
+accountId:normalized.accountId,
+score:Math.round((completed/checks.length)*100),
+checks,
+status:normalized.connection.status==="connected"
+?"Connected"
+:"Profile Only"
+};
+}
 function renderAccounts(){
 $("connectedCount").textContent=accounts.length;
 
