@@ -414,6 +414,47 @@ const ACCOUNTS_KEY="veltrix_tradeguard_v2_accounts";
 let accounts=JSON.parse(localStorage.getItem(ACCOUNTS_KEY)||"[]");
 
 function saveAccounts(){
+ function normalizeAccount(account){
+return {
+accountId:account.id,
+platform:account.platform,
+accountName:account.label,
+accountType:account.type,
+currency:account.currency,
+
+connection:{
+status:account.connectionStatus||"profile_only",
+source:account.dataSource||"manual_profile",
+lastSync:account.lastSyncAt||null
+},
+
+metrics:{
+balance:account.balance??null,
+equity:account.equity??null,
+margin:account.margin??null,
+freeMargin:account.freeMargin??null
+},
+
+positions:{
+count:account.openPositions??null
+},
+
+permissions:{
+readOnly:account.permissions?.readOnly??true,
+tradingEnabled:account.permissions?.tradingEnabled??false
+},
+
+capabilities:{
+liveData:false,
+execution:false,
+monitoring:false
+}
+};
+}
+
+function getUnifiedAccounts(){
+return accounts.map(normalizeAccount);
+} 
 localStorage.setItem(ACCOUNTS_KEY,JSON.stringify(accounts));
 }
 
