@@ -637,13 +637,63 @@ return {
 ...(account.riskSettings||{})
 };
 }
+ function getAccountRiskStatus(account){
+const settings=getAccountRiskSettings(account);
+
+const checks=[
+{
+name:"Risk per trade configured",
+passed:Number(settings.riskPerTradePct)>0
+},
+{
+name:"Daily loss limit configured",
+passed:Number(settings.dailyLossLimitR)>0
+},
+{
+name:"Drawdown limit configured",
+passed:Number(settings.maxDrawdownPct)>0
+},
+{
+name:"Position limit configured",
+passed:Number(settings.maxOpenPositions)>0
+},
+{
+name:"Loss streak limit configured",
+passed:Number(settings.maxConsecutiveLosses)>0
+}
+];
+
+const valid=checks.every(check=>check.passed);
+
+return {
+enabled:settings.enabled===true,
+configured:valid,
+checks,
+status:!valid
+?"Configuration Invalid"
+:settings.enabled
+?"Monitoring Enabled"
+:"Monitoring Disabled"
+};
+}
+ function getAccountRiskBadge(account){
+const risk=getAccountRiskStatus(account);
+
+const label=risk.status;
+
+return `
+<div class="small" style="margin-top:6px">
+<strong>Risk: ${label}</strong>
+</div>
+`;
+ }
  function renderAccounts(){
 $("connectedCount").textContent=accounts.length;
 
 $("accountRows").innerHTML=accounts.map(a=>`
 <tr>
 <td>${escapeHTML(a.platform)}</td>
-<td>${escapeHTML(a.label)}${getReadinessBadge(a)}</td>
+<td>${escapeHTML(a.label)}${getReadinessBadge(a)}${getAccountRiskBadge(a)}</td>
 <td>${escapeHTML(a.type)}</td>
 <td>${escapeHTML(a.currency)}</td>
 <td><span class="tag">Profile Only</span></td>
