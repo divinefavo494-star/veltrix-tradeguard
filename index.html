@@ -65,6 +65,7 @@ hr{border-color:var(--line)}
 <button class="secondary" onclick="show('calendar')">Calendar</button>
 <button class="secondary" onclick="show('guard')">Discipline Guard</button>
 <button class="secondary" onclick="show('calculator')">Risk Calculator</button>
+<button class="secondary" onclick="show('accounts')">Connected Accounts</button>
 <button class="secondary" onclick="show('lab')">Market Lab</button>
 <button class="secondary" onclick="show('ai')">AI Intelligence</button>
 </nav>
@@ -202,7 +203,156 @@ hr{border-color:var(--line)}
 </div>
 <div class="card"><h2>Today's Guard Status</h2><div id="guardStatus"></div></div>
 </section>
+<section id="accounts" class="page">
+<h1>Connected Trading Accounts</h1>
+<p>Centralized account connectivity for supported brokers and trading platforms.</p>
 
+<div class="notice">
+<b>Connectivity Framework</b><br>
+TRADEGUARD is preparing its modular broker integration architecture.
+Broker connections are not yet active.
+</div>
+
+<div class="grid">
+
+<div class="card">
+<div class="label">Connected Accounts</div>
+<div class="metric" id="connectedCount">0</div>
+</div>
+
+<div class="card">
+<div class="label">Integration Status</div>
+<div class="metric gold">Framework</div>
+</div>
+
+<div class="card">
+<div class="label">Live Monitoring</div>
+<div class="metric red">Inactive</div>
+</div>
+
+</div>
+
+<div class="card">
+<h2>Available Integration Modules</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>MetaTrader 5</h3>
+<p>MT5 account data, positions, trade history and risk monitoring.</p>
+<span class="tag">Planned Integration</span>
+</div>
+
+<div class="card">
+<h3>MetaTrader 4</h3>
+<p>MT4 account data, positions, trade history and risk monitoring.</p>
+<span class="tag">Planned Integration</span>
+</div>
+
+<div class="card">
+<h3>cTrader</h3>
+<p>Account connectivity and trading data through supported cTrader APIs.</p>
+<span class="tag">Planned Integration</span>
+</div>
+
+<div class="card">
+<h3>Exness</h3>
+<p>Investigate available account connectivity and supported integration methods.</p>
+<span class="tag">Feasibility Review</span>
+</div>
+
+<div class="card">
+<h3>Binance</h3>
+<p>Potential integration for supported cryptocurrency account data and permissions.</p>
+<span class="tag">Planned Integration</span>
+</div>
+
+<div class="card">
+<h3>Bybit</h3>
+<p>Potential integration for supported cryptocurrency account data and permissions.</p>
+<span class="tag">Planned Integration</span>
+</div>
+
+</div>
+</div>
+
+<div class="card">
+<h2>Account Connection Manager</h2>
+
+<form id="accountForm">
+<div class="formgrid">
+
+<div>
+<label>Platform</label>
+<select id="accountPlatform" required>
+<option value="">Select Platform</option>
+<option>MetaTrader 5</option>
+<option>MetaTrader 4</option>
+<option>cTrader</option>
+<option>Exness</option>
+<option>Binance</option>
+<option>Bybit</option>
+<option>Other</option>
+</select>
+</div>
+
+<div>
+<label>Account Label</label>
+<input id="accountLabel" placeholder="e.g. My Demo Account" required>
+</div>
+
+<div>
+<label>Account Type</label>
+<select id="accountType">
+<option>Demo</option>
+<option>Live</option>
+<option>Paper Trading</option>
+</select>
+</div>
+
+<div>
+<label>Account Currency</label>
+<select id="accountCurrency">
+<option>USD</option>
+<option>EUR</option>
+<option>GBP</option>
+<option>NGN</option>
+<option>USDT</option>
+<option>Other</option>
+</select>
+</div>
+
+</div>
+
+<button type="submit">Add Account Profile</button>
+</form>
+
+<p class="small">
+This creates an account profile only. It does not authenticate with a broker,
+connect to live markets, or authorize trading.
+</p>
+</div>
+
+<div class="card">
+<h2>Account Profiles</h2>
+<div class="tablewrap">
+<table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>Account</th>
+<th>Type</th>
+<th>Currency</th>
+<th>Status</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody id="accountRows"></tbody>
+</table>
+</div>
+</div>
+
+</section>
 <section id="calculator" class="page">
 <h1>Risk Calculator</h1>
 <p>Illustrative position-sizing calculator. Verify pip values, contract specifications and broker calculations before placing a trade.</p>
@@ -259,7 +409,35 @@ hr{border-color:var(--line)}
 <script>
 const JOURNAL_KEY="veltrix_tradeguard_v2_journal";
 const GUARD_KEY="veltrix_tradeguard_v2_guard";
+const ACCOUNTS_KEY="veltrix_tradeguard_v2_accounts";
 
+let accounts=JSON.parse(localStorage.getItem(ACCOUNTS_KEY)||"[]");
+
+function saveAccounts(){
+localStorage.setItem(ACCOUNTS_KEY,JSON.stringify(accounts));
+}
+
+function renderAccounts(){
+$("connectedCount").textContent=accounts.length;
+
+$("accountRows").innerHTML=accounts.map(a=>`
+<tr>
+<td>${escapeHTML(a.platform)}</td>
+<td>${escapeHTML(a.label)}</td>
+<td>${escapeHTML(a.type)}</td>
+<td>${escapeHTML(a.currency)}</td>
+<td><span class="tag">Profile Only</span></td>
+<td><button class="danger" onclick="deleteAccount(${a.id})">Delete</button></td>
+</tr>
+`).join("");
+}
+
+function deleteAccount(id){
+if(!confirm("Delete this account profile?"))return;
+accounts=accounts.filter(a=>a.id!==id);
+saveAccounts();
+renderAccounts();
+}
 let trades=JSON.parse(localStorage.getItem(JOURNAL_KEY)||"[]");
 let guard=JSON.parse(localStorage.getItem(GUARD_KEY)||'{"maxTrades":5,"dailyLimit":3,"maxLosses":3}');
 let calDate=new Date();
@@ -846,12 +1024,38 @@ btn.disabled=false;
 btn.textContent="Analyze Trade";
 }
 });
+$("accountForm").addEventListener("submit",function(e){
+e.preventDefault();
 
+const account={
+id:Date.now()+Math.random(),
+platform:$("accountPlatform").value,
+label:$("accountLabel").value.trim(),
+type:$("accountType").value,
+currency:$("accountCurrency").value
+};
+
+if(accounts.some(a=>
+a.platform===account.platform&&
+a.label.trim().toLowerCase()===account.label.trim().toLowerCase()
+)){
+alert("This account profile already exists.");
+return;
+}
+
+accounts.push(account);
+saveAccounts();
+this.reset();
+renderAccounts();
+
+alert("Account profile added.");
+});
 function renderAll(){
 renderStats();
 renderJournal();
 renderCalendar();
 renderGuard();
+renderAccounts();
 }
 
 window.addEventListener("resize",drawCurve);
