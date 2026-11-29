@@ -676,6 +676,67 @@ status:!valid
 :"Monitoring Disabled"
 };
 }
+function evaluateAccountRisk(account){
+const settings=getAccountRiskSettings(account);
+
+const accountTrades=trades.filter(t=>{
+return t.accountId==account.id;
+});
+
+const today=new Date().toISOString().slice(0,10);
+
+const todayTrades=accountTrades.filter(t=>t.date===today);
+
+const todayR=todayTrades
+.filter(t=>t.r!==null&&Number.isFinite(t.r))
+.reduce((sum,t)=>sum+t.r,0);
+
+let consecutiveLosses=0;
+
+const ordered=accountTrades
+.filter(t=>t.r!==null&&Number.isFinite(t.r))
+.sort((a,b)=>String(a.date||"").localeCompare(String(b.date||"")));
+
+for(let i=ordered.length-1;i>=0;i--){
+if(ordered[i].r<0){
+consecutiveLosses++;
+}else{
+break;
+}
+}
+
+const openPositions=account.openPositions??0;
+
+const alerts=[];
+
+if(settings.enabled){
+
+if(todayR<=-settings.dailyLossLimitR){
+alerts.push("Daily loss limit reached");
+}
+
+if(consecutiveLosses>=settings.maxConsecutiveLosses){
+alerts.push("Consecutive loss limit reached");
+}
+
+if(openPositions>=settings.maxOpenPositions){
+alerts.push("Maximum open positions reached");
+}
+}
+
+return{
+enabled:settings.enabled,
+todayR,
+consecutiveLosses,
+openPositions,
+alerts,
+status:!settings.enabled
+?"Disabled"
+:alerts.length
+?"Limit Triggered"
+:"Within Limits"
+};
+}
  function getAccountRiskBadge(account){
 const risk=getAccountRiskStatus(account);
 
