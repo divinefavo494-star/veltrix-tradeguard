@@ -66,6 +66,7 @@ hr{border-color:var(--line)}
 <button class="secondary" onclick="show('guard')">Discipline Guard</button>
 <button class="secondary" onclick="show('calculator')">Risk Calculator</button>
 <button class="secondary" onclick="show('accounts')">Connected Accounts</button>
+ <button class="secondary" onclick="show('intelligence')">Account Intelligence</button>
 <button class="secondary" onclick="show('lab')">Market Lab</button>
 <button class="secondary" onclick="show('ai')">AI Intelligence</button>
 </nav>
@@ -202,6 +203,105 @@ hr{border-color:var(--line)}
 <button onclick="saveGuard()">Save Guardrails</button>
 </div>
 <div class="card"><h2>Today's Guard Status</h2><div id="guardStatus"></div></div>
+</section>
+ <section id="intelligence" class="page">
+
+<h1>Account Intelligence</h1>
+<p>Unified overview of your trading account infrastructure.</p>
+
+<div class="notice">
+<b>Intelligence Status</b><br>
+This dashboard analyzes registered account profiles.
+Live broker data is not currently connected.
+</div>
+
+<div class="grid">
+
+<div class="card">
+<div class="label">Total Accounts</div>
+<div class="metric" id="intelTotal">0</div>
+</div>
+
+<div class="card">
+<div class="label">Demo Accounts</div>
+<div class="metric" id="intelDemo">0</div>
+</div>
+
+<div class="card">
+<div class="label">Live Profiles</div>
+<div class="metric" id="intelLive">0</div>
+</div>
+
+<div class="card">
+<div class="label">Platforms</div>
+<div class="metric" id="intelPlatforms">0</div>
+</div>
+
+</div>
+
+<div class="card">
+<h2>Portfolio Metrics</h2>
+
+<div class="grid">
+
+<div class="card">
+<div class="label">Total Balance</div>
+<div class="metric" id="intelBalance">Unavailable</div>
+</div>
+
+<div class="card">
+<div class="label">Total Equity</div>
+<div class="metric" id="intelEquity">Unavailable</div>
+</div>
+
+<div class="card">
+<div class="label">Total Margin</div>
+<div class="metric" id="intelMargin">Unavailable</div>
+</div>
+
+<div class="card">
+<div class="label">Free Margin</div>
+<div class="metric" id="intelFreeMargin">Unavailable</div>
+</div>
+
+</div>
+
+<p class="small">
+Portfolio totals are only calculated when compatible,
+verified account data is available.
+</p>
+</div>
+
+<div class="card">
+<h2>Platform Distribution</h2>
+<div id="intelPlatformList"></div>
+</div>
+
+<div class="card">
+<h2>Account Health & Readiness</h2>
+
+<div class="tablewrap">
+<table>
+<thead>
+<tr>
+<th>Account</th>
+<th>Platform</th>
+<th>Connection</th>
+<th>Data</th>
+<th>Execution</th>
+</tr>
+</thead>
+
+<tbody id="intelHealthRows"></tbody>
+</table>
+</div>
+</div>
+
+<div class="card">
+<h2>Intelligence Summary</h2>
+<div id="intelSummary"></div>
+</div>
+
 </section>
 <section id="accounts" class="page">
 <h1>Connected Trading Accounts</h1>
@@ -1104,14 +1204,90 @@ renderAccounts();
 
 alert("Account profile added.");
 });
+function renderIntelligence(){
+
+const data=getUnifiedAccounts();
+
+$("intelTotal").textContent=data.length;
+
+$("intelDemo").textContent=
+data.filter(a=>a.accountType==="Demo").length;
+
+$("intelLive").textContent=
+data.filter(a=>a.accountType==="Live").length;
+
+$("intelPlatforms").textContent=
+new Set(data.map(a=>a.platform)).size;
+
+const available=(key)=>
+data.filter(a=>typeof a.metrics[key]==="number");
+
+function totalMetric(key){
+const values=available(key);
+
+if(!values.length)return "Unavailable";
+
+const currencies=new Set(
+values.map(a=>accounts.find(x=>x.id===a.accountId)?.currency)
+);
+
+if(currencies.size!==1)return "Mixed currencies";
+
+return values.reduce((sum,a)=>sum+a.metrics[key],0)
+.toLocaleString(undefined,{maximumFractionDigits:2});
+}
+
+$("intelBalance").textContent=totalMetric("balance");
+$("intelEquity").textContent=totalMetric("equity");
+$("intelMargin").textContent=totalMetric("margin");
+$("intelFreeMargin").textContent=totalMetric("freeMargin");
+
+const distribution={};
+
+data.forEach(a=>{
+distribution[a.platform]=
+(distribution[a.platform]||0)+1;
+});
+
+$("intelPlatformList").innerHTML=
+Object.keys(distribution).length
+?Object.entries(distribution).map(([name,count])=>`
+<div style="margin:12px 0">
+<b>${escapeHTML(name)}</b>
+<span style="float:right">${count} account(s)</span>
+</div>
+`).join("")
+:"No account profiles registered.";
+
+$("intelHealthRows").innerHTML=data.map(a=>`
+<tr>
+<td>${escapeHTML(a.accountName)}</td>
+<td>${escapeHTML(a.platform)}</td>
+<td>${escapeHTML(a.connection.status)}</td>
+<td>${a.capabilities.liveData?"Available":"Unavailable"}</td>
+<td>${a.permissions.tradingEnabled?"Enabled":"Disabled"}</td>
+</tr>
+`).join("");
+
+const profileOnly=data.filter(
+a=>a.connection.status==="profile_only"
+).length;
+
+$("intelSummary").innerHTML=`
+<p><b>${data.length}</b> account profile(s) registered.</p>
+<p><b>${profileOnly}</b> profile(s) are currently in profile-only mode.</p>
+<p>Live monitoring is not yet connected to a broker data source.</p>
+<p>Automated execution remains disabled by default.</p>
+`;
+ } 
 function renderAll(){
 renderStats();
 renderJournal();
 renderCalendar();
 renderGuard();
 renderAccounts();
+renderIntelligence();
 }
-
 window.addEventListener("resize",drawCurve);
 initGuard();
 renderAll();
