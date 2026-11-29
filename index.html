@@ -1032,7 +1032,20 @@ id:Date.now()+Math.random(),
 platform:$("accountPlatform").value,
 label:$("accountLabel").value.trim(),
 type:$("accountType").value,
-currency:$("accountCurrency").value
+currency:$("accountCurrency").value,
+
+connectionStatus:"profile_only",
+balance:null,
+equity:null,
+margin:null,
+freeMargin:null,
+openPositions:null,
+lastSyncAt:null,
+dataSource:"manual_profile",
+permissions:{
+readOnly:true,
+tradingEnabled:false
+}
 };
 
 if(accounts.some(a=>
