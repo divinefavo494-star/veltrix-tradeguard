@@ -558,8 +558,10 @@ permissions:{
 readOnly:account.permissions?.readOnly??true,
 tradingEnabled:account.permissions?.tradingEnabled??false
 },
+ 
+riskSettings:getAccountRiskSettings(account),
 
-capabilities:{
+ capabilities:{
 liveData:false,
 accountData:false,
 positionData:false,
