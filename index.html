@@ -1186,6 +1186,8 @@ e.preventDefault();
 
 const account={
 id:Date.now()+Math.random(),
+ createdAt:new Date().toISOString(),
+updatedAt:new Date().toISOString(),
 platform:$("accountPlatform").value,
 label:$("accountLabel").value.trim(),
 type:$("accountType").value,
