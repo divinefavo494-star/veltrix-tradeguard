@@ -620,7 +620,22 @@ return `
 </div>
 `;
  }
-function renderAccounts(){
+function getAccountRiskSettings(account){
+const defaults={
+riskPerTradePct:1,
+dailyLossLimitR:3,
+maxDrawdownPct:10,
+maxOpenPositions:3,
+maxConsecutiveLosses:3,
+enabled:false
+};
+
+return {
+...defaults,
+...(account.riskSettings||{})
+};
+}
+ function renderAccounts(){
 $("connectedCount").textContent=accounts.length;
 
 $("accountRows").innerHTML=accounts.map(a=>`
