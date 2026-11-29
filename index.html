@@ -114,7 +114,8 @@ hr{border-color:var(--line)}
 </div>
 <label>Notes</label>
 <textarea id="notes" rows="3" placeholder="Reason for entry, execution, mistakes, observations..."></textarea>
-<button type="submit">Save Trade</button>
+<button type="submit" id="tradeSubmit">Save Trade</button>
+<button type="button" class="secondary" id="cancelEdit" onclick="cancelEdit()" style="display:none">Cancel Editing</button>
 </form>
 </div>
 
@@ -133,7 +134,18 @@ hr{border-color:var(--line)}
 <div class="tablewrap">
 <table>
 <thead>
-<tr><th>Date</th><th>Instrument</th><th>Direction</th><th>Setup</th><th>Outcome</th><th>R</th><th>P/L</th><th>Plan</th><th>Notes</th><th>Delete</th></tr>
+<tr>
+<th>Date</th>
+<th>Instrument</th>
+<th>Direction</th>
+<th>Setup</th>
+<th>Outcome</th>
+<th>R</th>
+<th>Net P/L</th>
+<th>Plan</th>
+<th>Notes</th>
+<th>Actions</th>
+</tr>
 </thead>
 <tbody id="tradeRows"></tbody>
 </table>
@@ -228,7 +240,7 @@ const GUARD_KEY="veltrix_tradeguard_v2_guard";
 let trades=JSON.parse(localStorage.getItem(JOURNAL_KEY)||"[]");
 let guard=JSON.parse(localStorage.getItem(GUARD_KEY)||'{"maxTrades":5,"dailyLimit":3,"maxLosses":3}');
 let calDate=new Date();
-
+let editingTradeId=null;
 const $=id=>document.getElementById(id);
 
 function show(id){
@@ -262,9 +274,9 @@ $("tradeDate").value=new Date().toISOString().slice(0,10);
 
 $("tradeForm").addEventListener("submit",function(e){
 e.preventDefault();
-
+const wasEditing=editingTradeId!==null;
 const trade={
-id:Date.now()+Math.random(),
+id:editingTradeId!==null?editingTradeId:Date.now()+Math.random(),
 date:$("tradeDate").value,
 instrument:$("instrument").value.trim(),
 direction:$("direction").value,
@@ -277,7 +289,9 @@ notes:$("notes").value.trim()
 };
 
 const normalize=value=>String(value??"").trim().toLowerCase();
+
 const duplicate=trades.some(t=>
+t.id!==editingTradeId&&
 normalize(t.date)===normalize(trade.date)&&
 normalize(t.instrument)===normalize(trade.instrument)&&
 normalize(t.direction)===normalize(trade.direction)&&
@@ -288,16 +302,54 @@ normalize(t.followed)===normalize(trade.followed)&&
 normalize(t.notes)===normalize(trade.notes)
 );
 
-if(duplicate&&!confirm("This appears to be an identical trade already in your journal. Save another copy anyway?"))return;
+if(duplicate&&!confirm("This appears to match another trade already in your journal. Continue anyway?"))return;
 
+if(editingTradeId!==null){
+const index=trades.findIndex(t=>t.id===editingTradeId);
+if(index===-1){
+alert("Trade not found. No changes were saved.");
+cancelEdit();
+return;
+}
+trades[index]=trade;
+}else{
 trades.push(trade);
-saveTrades();
-this.reset();
-$("tradeDate").value=new Date().toISOString().slice(0,10);
-renderAll();
-alert("Trade recorded.");
-});
+}
 
+saveTrades();
+cancelEdit();
+renderAll();
+
+alert(wasEditing?"Trade updated.":"Trade recorded.");
+});
+function editTrade(id){
+const t=trades.find(x=>x.id===id);
+if(!t)return;
+
+editingTradeId=id;
+$("tradeDate").value=t.date||"";
+$("instrument").value=t.instrument||"";
+$("direction").value=t.direction||"";
+$("setup").value=t.setup||"";
+$("outcome").value=t.outcome||"";
+$("rValue").value=t.r===null?"":t.r;
+$("pnl").value=t.pnl===null?"":t.pnl;
+$("followed").value=t.followed||"";
+$("notes").value=t.notes||"";
+
+$("tradeSubmit").textContent="Update Trade";
+$("cancelEdit").style.display="inline-block";
+
+$("tradeForm").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function cancelEdit(){
+editingTradeId=null;
+$("tradeForm").reset();
+$("tradeDate").value=new Date().toISOString().slice(0,10);
+$("tradeSubmit").textContent="Save Trade";
+$("cancelEdit").style.display="none";
+}
 function deleteTrade(id){
 if(!confirm("Delete this trade record?"))return;
 trades=trades.filter(t=>t.id!==id);
@@ -369,7 +421,7 @@ $("tradeRows").innerHTML=trades.slice().reverse().map(t=>`
 <td>${t.pnl===null?"-":Number(t.pnl).toFixed(2)}</td>
 <td>${escapeHTML(t.followed)}</td>
 <td>${escapeHTML(t.notes||"-")}</td>
-<td><button class="danger" onclick="deleteTrade(${t.id})">X</button></td>
+<td><button onclick="editTrade(${t.id})">Edit</button> <button class="danger" onclick="deleteTrade(${t.id})">X</button></td>
 </tr>`).join("");
 }
 
