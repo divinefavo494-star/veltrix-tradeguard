@@ -1,45 +1,270 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VELTRIX TRADEGUARD</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VELTRIX TRADEGUARD</title>
 <style>
 :root{--bg:#07110e;--panel:#101d18;--line:#24352d;--green:#00d58a;--gold:#d8b66a;--muted:#94a69d;--red:#ff6b70;--text:#eef7f1}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#13251d,var(--bg) 60%);color:var(--text);font:15px Inter,system-ui,Arial}header{padding:22px 5vw;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}.brand{font-weight:900;letter-spacing:2px}.brand span{color:var(--green)}.tag{color:var(--muted);font-size:12px}main{max-width:1250px;margin:auto;padding:24px 4vw}.nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}.nav button,.btn{border:1px solid var(--line);background:#12231b;color:var(--text);padding:10px 14px;border-radius:10px;cursor:pointer}.nav button.active,.btn.primary{background:var(--green);color:#062117;border-color:var(--green);font-weight:800}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.card{background:linear-gradient(145deg,#14241c,#0c1712);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}.kpi{font-size:28px;font-weight:800;margin:8px 0}.muted{color:var(--muted)}h1,h2,h3{margin-top:0}input,select,textarea{background:#08130f;border:1px solid #30453a;color:var(--text);border-radius:8px;padding:10px;width:100%;margin:5px 0 12px}label{font-size:12px;color:var(--muted)}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.status{padding:8px 10px;border-radius:8px;background:#12251b;color:var(--green);display:inline-block;font-size:12px}.warn{color:var(--gold)}.danger{color:var(--red)}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:9px;border-bottom:1px solid var(--line);font-size:13px}small{color:var(--muted)}.hidden{display:none}.list{line-height:1.8}.btns{display:flex;gap:8px;flex-wrap:wrap}.mono{font-family:ui-monospace,monospace;word-break:break-all}.toast{position:fixed;bottom:18px;right:18px;background:#163629;padding:14px;border-radius:12px;display:none}hr{border-color:var(--line)}
-</style></head><body>
-<header><div><div class="brand">VELTRIX <span>TRADEGUARD</span></div><div class="tag">Trading risk intelligence · paper-first controls</div></div><span class="status" id="modeBadge">PAPER MODE · NO BROKER EXECUTION</span></header>
-<main><div class="nav" id="nav"></div><section id="view"></section><div class="card"><small>Safety notice: this build does not connect to a brokerage or place real orders. Feed, account and execution screens clearly distinguish simulated data from verified external data.</small></div></main><div class="toast" id="toast"></div>
-<script>
-const KEY={journal:'veltrix_tradeguard_v2_journal',guard:'veltrix_tradeguard_v2_guard',accounts:'veltrix_tradeguard_v2_accounts',paper:'tg_paper_orders_v1'};
-const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(d))}catch{return d}},write=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
-let journal=read(KEY.journal,[]),accounts=read(KEY.accounts,[]),guard=read(KEY.guard,{}),orders=read(KEY.paper,[]),page='overview';
-const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#13251d,var(--bg) 60%);color:var(--text);font:15px Inter,system-ui,Arial}
+header{padding:22px 5vw;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.brand{font-weight:900;letter-spacing:2px}.brand span{color:var(--green)}
+.tag,.muted,small{color:var(--muted)}
+main{max-width:1250px;margin:auto;padding:24px 4vw}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.nav button,.btn{border:1px solid var(--line);background:#12231b;color:var(--text);padding:10px 14px;border-radius:10px;cursor:pointer}
+.nav button.active,.btn.primary{background:var(--green);color:#062117;border-color:var(--green);font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:linear-gradient(145deg,#14241c,#0c1712);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.kpi{font-size:28px;font-weight:800;margin:8px 0}
+input,select,textarea{background:#08130f;border:1px solid #30453a;color:var(--text);border-radius:8px;padding:10px;width:100%;margin:5px 0 12px}
+label{font-size:12px;color:var(--muted)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.status{padding:8px 10px;border-radius:8px;background:#12251b;color:var(--green);display:inline-block;font-size:12px}
+.warn{color:var(--gold)}.danger{color:var(--red)}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:9px;border-bottom:1px solid var(--line);font-size:13px}
+.hidden{display:none}.btns{display:flex;gap:8px;flex-wrap:wrap}.list{line-height:1.8}
+.toast{position:fixed;bottom:18px;right:18px;background:#163629;padding:14px;border-radius:12px;display:none;z-index:9}
+hr{border-color:var(--line)}.auth{max-width:480px;margin:8vh auto;padding:24px}
+</style>
+</head>
+<body>
+
+<header>
+<div>
+<div class="brand">VELTRIX <span>TRADEGUARD</span></div>
+<div class="tag">Trading risk intelligence · paper-first controls</div>
+</div>
+<span class="status">PAPER MODE · NO BROKER EXECUTION</span>
+</header>
+
+<div id="auth" class="auth card">
+<h1>TRADEGUARD</h1>
+<p class="muted">Secure cloud workspace</p>
+<div id="authmsg" class="warn"></div>
+<label>Email</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com">
+<label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Password">
+<div class="btns">
+<button class="btn primary" onclick="signIn()">Sign in</button>
+<button class="btn" onclick="signUp()">Create account</button>
+</div>
+<button class="btn" onclick="resetPassword()">Reset password</button>
+<p class="muted">Email confirmation may be required when registering.</p>
+</div>
+
+<div id="workspace" class="hidden">
+<main>
+<div class="row" style="margin-bottom:18px">
+<div><span class="status" id="userlabel">Authenticated</span></div>
+<div style="text-align:right"><button class="btn" onclick="signOut()">Sign out</button></div>
+</div>
+<div class="nav" id="nav"></div>
+<section id="view"></section>
+<div class="card"><small>Safety notice: this version does not connect to a brokerage or place real orders. Data is stored in your authenticated Supabase account. Paper validation is not server-enforced trading risk protection.</small></div>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import { createClient } from
+'https://esm.sh/@supabase/supabase-js@2';
+
+const SUPABASE_URL='https://ejgmvtgaxrizbrntjgus.supabase.co';
+const SUPABASE_KEY='sb_publishable_XHdIDEeTamTH5807HPfGSw_ccpYPtdU';
+const sb=createClient(SUPABASE_URL,SUPABASE_KEY);
+
+let user=null,accounts=[],journal=[],orders=[],page='overview';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number(n||0).toLocaleString(undefined,{maximumFractionDigits:2});
+const pages=['overview','accounts','risk','paper','journal','readiness'];
+
 function toast(m){let t=$('#toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}
-function save(){write(KEY.journal,journal);write(KEY.accounts,accounts);write(KEY.guard,guard);write(KEY.paper,orders)}
+function msg(m){$('#authmsg').textContent=m}
 function account(id){return accounts.find(a=>String(a.id)===String(id))}
-function ensureRisk(a){a.riskSettings=a.riskSettings||{riskPerTrade:1,dailyLossR:3,maxDrawdown:10,maxOpenPositions:3,maxConsecutiveLosses:3,monitoring:true};return a.riskSettings}
-function riskReport(a){let ts=journal.filter(t=>String(t.accountId||'')===String(a.id)),today=new Date().toISOString().slice(0,10),day=ts.filter(t=>(t.date||'').slice(0,10)===today),s=ensureRisk(a),dailyR=day.reduce((n,t)=>n+(Number(t.rMultiple)||0),0),streak=0;for(let t of [...ts].sort((x,y)=>(y.date||'').localeCompare(x.date||''))){if(Number(t.rMultiple)<0)streak++;else break}let flags=[];if(dailyR<=-Math.abs(Number(s.dailyLossR)||3))flags.push('Daily loss limit reached');if(streak>=Number(s.maxConsecutiveLosses||3))flags.push('Loss streak limit reached');if((Number(a.openPositions)||0)>=Number(s.maxOpenPositions||3))flags.push('Open-position limit reached');return{dailyR,streak,flags,settings:s,trades:ts}}
-function fmt(n){return Number(n||0).toLocaleString(undefined,{maximumFractionDigits:2})}
-const pages=['overview','accounts','risk','paper','journal','connectors','readiness'];
-function render(){ $('#nav').innerHTML=pages.map(p=>`<button class="${p===page?'active':''}" onclick="go('${p}')">${p[0].toUpperCase()+p.slice(1)}</button>`).join('');let v=$('#view');switch(page){case'overview':v.innerHTML=overview();break;case'accounts':v.innerHTML=accountPage();break;case'risk':v.innerHTML=riskPage();break;case'paper':v.innerHTML=paperPage();break;case'journal':v.innerHTML=journalPage();break;case'connectors':v.innerHTML=connectorPage();break;case'readiness':v.innerHTML=readinessPage();break}}
+function settings(a){return a.risk_settings||{riskPerTrade:1,dailyLossR:3,maxDrawdown:10,maxOpenPositions:3,maxConsecutiveLosses:3,monitoring:true}}
+function normalizeSettings(s){return {...{riskPerTrade:1,dailyLossR:3,maxDrawdown:10,maxOpenPositions:3,maxConsecutiveLosses:3,monitoring:true},...(s||{})}}
+
+async function signIn(){
+ msg('');
+ const {data,error}=await sb.auth.signInWithPassword({email:$('#email').value.trim(),password:$('#password').value});
+ if(error)return msg(error.message);
+ user=data.user;await init();
+}
+async function signUp(){
+ msg('');
+ const {data,error}=await sb.auth.signUp({email:$('#email').value.trim(),password:$('#password').value});
+ if(error)return msg(error.message);
+ if(!data.session){msg('Registration submitted. Check your email to confirm your account.');return}
+ user=data.user;await init();
+}
+async function resetPassword(){
+ msg('');
+ const email=$('#email').value.trim();
+ if(!email)return msg('Enter your email first.');
+ const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin});
+ msg(error?error.message:'Password-reset email requested. Check your inbox.');
+}
+async function signOut(){await sb.auth.signOut();location.reload()}
+
+async function init(){
+ $('#auth').classList.add('hidden');$('#workspace').classList.remove('hidden');
+ $('#userlabel').textContent=user.email||'Authenticated user';
+ await loadCloud();render();
+}
+async function loadCloud(){
+ let [a,j,o]=await Promise.all([
+ sb.from('tg_accounts').select('*').order('created_at',{ascending:true}),
+ sb.from('tg_journal').select('*').order('trade_date',{ascending:false}),
+ sb.from('tg_paper_orders').select('*').order('created_at',{ascending:false})
+ ]);
+ if(a.error||j.error||o.error){
+ toast('Cloud loading error. '+(a.error?.message||j.error?.message||o.error?.message));return
+ }
+ accounts=a.data||[];journal=j.data||[];orders=o.data||[];
+}
+function render(){
+ $('#nav').innerHTML=pages.map(p=>`<button class="${p===page?'active':''}" onclick="go('${p}')">${p[0].toUpperCase()+p.slice(1)}</button>`).join('');
+ let v=$('#view');
+ switch(page){
+ case'overview':v.innerHTML=overview();break;
+ case'accounts':v.innerHTML=accountPage();break;
+ case'risk':v.innerHTML=riskPage();break;
+ case'paper':v.innerHTML=paperPage();break;
+ case'journal':v.innerHTML=journalPage();break;
+ case'readiness':v.innerHTML=readinessPage();break;
+ }
+}
 function go(p){page=p;render()}
-function overview(){let tr=journal.length,rr=journal.reduce((s,t)=>s+(Number(t.rMultiple)||0),0),blocked=orders.filter(o=>o.status==='BLOCKED').length;return `<h1>Risk Command Center</h1><p class="muted">Local journal-based insights and simulated controls.</p><div class="grid"><div class="card"><small>Journal records</small><div class="kpi">${tr}</div></div><div class="card"><small>Aggregate recorded R</small><div class="kpi">${fmt(rr)}R</div></div><div class="card"><small>Paper orders</small><div class="kpi">${orders.length}</div></div><div class="card"><small>Paper risk blocks</small><div class="kpi">${blocked}</div></div></div><div class="card"><h3>System status</h3><p><span class="status">LOCAL DATA</span> <span class="status">PAPER ONLY</span></p><p class="muted">Account risk summaries are derived from journal entries and user-entered account settings. Positions and balances are not fetched from a broker.</p><div class="btns"><button class="btn primary" onclick="go('paper')">Validate paper trade</button><button class="btn" onclick="go('accounts')">Manage accounts</button></div></div>`}
-function accountPage(){return `<h1>Account profiles</h1><div class="card"><h3>Add profile</h3><div class="row"><div><label>Account name</label><input id="an" placeholder="e.g. Evaluation account"></div><div><label>Provider label (not connected)</label><input id="ap" placeholder="Broker / prop firm name"></div><div><label>Starting balance (manual)</label><input id="ab" type="number" placeholder="0"></div></div><button class="btn primary" onclick="addAccount()">Create account</button></div>${accounts.map(a=>{let r=riskReport(a);return `<div class="card"><div class="row"><div><h3>${esc(a.name||'Account')}</h3><small>${esc(a.provider||'Provider not specified')} · profile only</small></div><div><span class="${r.flags.length?'danger':'status'}">${r.flags.length?'Risk alert':'No journal alert'}</span></div></div><p>Manual balance: ${fmt(a.balance)} · Open positions entered: ${fmt(a.openPositions)}</p><p>Daily recorded R: <b>${fmt(r.dailyR)}R</b> · Loss streak: <b>${r.streak}</b></p>${r.flags.map(f=>`<p class="danger">⚠ ${esc(f)}</p>`).join('')}<div class="btns"><button class="btn" onclick="editRisk('${a.id}')">Risk settings</button><button class="btn" onclick="go('journal')">Journal</button><button class="btn" onclick="deleteAccount('${a.id}')">Delete</button></div></div>`}).join('')||'<p class="muted">No account profiles yet.</p>'}`}
-function addAccount(){let name=$('#an').value.trim();if(!name)return toast('Enter account name');accounts.push({id:'tg_'+Date.now(),name,provider:$('#ap').value,balance:Number($('#ab').value)||0,openPositions:0,riskSettings:{riskPerTrade:1,dailyLossR:3,maxDrawdown:10,maxOpenPositions:3,maxConsecutiveLosses:3,monitoring:true}});save();render();toast('Profile created')}
-function deleteAccount(id){if(!confirm('Delete this profile? Journal records will remain.'))return;accounts=accounts.filter(a=>String(a.id)!==String(id));save();render()}
-function editRisk(id){let a=account(id);if(!a)return;let s=ensureRisk(a);let form=`<h2>Risk settings — ${esc(a.name)}</h2><div class="card"><div class="row">${[['riskPerTrade','Risk per trade (%)'],['dailyLossR','Daily loss limit (R)'],['maxDrawdown','Max drawdown (%)'],['maxOpenPositions','Max open positions'],['maxConsecutiveLosses','Max consecutive losses']].map(([k,l])=>`<div><label>${l}</label><input id="r_${k}" type="number" value="${esc(s[k])}"></div>`).join('')}</div><label><input style="width:auto" id="r_monitoring" type="checkbox" ${s.monitoring?'checked':''}> Monitoring enabled (journal-based)</label><button class="btn primary" onclick="saveRisk('${id}')">Save risk settings</button></div>`;$('#view').innerHTML=form}
-function saveRisk(id){let a=account(id),s=ensureRisk(a);['riskPerTrade','dailyLossR','maxDrawdown','maxOpenPositions','maxConsecutiveLosses'].forEach(k=>s[k]=Number($('#r_'+k).value));s.monitoring=$('#r_monitoring').checked;save();go('accounts');toast('Risk settings saved')}
-function riskPage(){return `<h1>Account Risk Engine</h1><p class="muted">Local journal evaluator. No broker positions, equity or drawdown are verified.</p>${accounts.map(a=>{let r=riskReport(a);return `<div class="card"><h3>${esc(a.name)}</h3><div class="grid"><div><small>Daily R</small><div class="kpi">${fmt(r.dailyR)}R</div></div><div><small>Consecutive losses</small><div class="kpi">${r.streak}</div></div><div><small>Limits</small><div class="kpi">${r.settings.dailyLossR}R / ${r.settings.maxConsecutiveLosses}</div></div></div>${r.flags.map(f=>`<p class="danger">⚠ ${esc(f)}</p>`).join('')||'<p class="status">No journal-based threshold breach detected</p>'}</div>`}).join('')||'<div class="card">Create an account profile first.</div>'}`}
- function paperPage(){return `<h1>Trade validation & paper execution</h1><p class="muted">This simulator validates against profile limits and creates simulated order records only.</p><div class="card"><div class="row"><div><label>Account</label><select id="pa">${accounts.map(a=>`<option value="${esc(a.id)}">${esc(a.name)}</option>`).join('')}</select></div><div><label>Symbol</label><input id="ps" placeholder="EURUSD / XAUUSD / BTCUSD"></div><div><label>Side</label><select id="side"><option>BUY</option><option>SELL</option></select></div><div><label>Entry</label><input id="entry" type="number" step="any"></div><div><label>Stop loss</label><input id="sl" type="number" step="any"></div><div><label>Take profit</label><input id="tp" type="number" step="any"></div><div><label>Risk amount (account currency)</label><input id="riskAmt" type="number"></div><div><label>Open positions count (manual)</label><input id="opn" type="number" value="0"></div></div><button class="btn primary" onclick="validatePaper()">Validate & simulate</button></div><h3>Orders</h3>${orders.slice().reverse().map(o=>`<div class="card"><b>${esc(o.symbol)} ${esc(o.side)}</b> · ${esc(o.status)} <small>${esc(o.created)}</small><p>${esc(o.reason||'Paper order recorded')} · Risk: ${fmt(o.riskAmount)}</p></div>`).join('')||'<p class="muted">No paper orders yet.</p>'}`}
-function validatePaper(){if(!accounts.length)return toast('Create account profile first');let a=account($('#pa').value);let s=ensureRisk(a),symbol=$('#ps').value.trim(),entry=Number($('#entry').value),sl=Number($('#sl').value),tp=Number($('#tp').value),riskAmt=Number($('#riskAmt').value),open=Number($('#opn').value);if(!symbol||!entry||!sl||!tp||!riskAmt)return toast('Fill all fields with valid numbers');let side=$('#side').value;let valid=side==='BUY'?sl<entry&&tp>entry:sl>entry&&tp<entry;let reasons=[];if(!valid)reasons.push('Stop/target geometry invalid');if(riskAmt>Number(a.balance||0)*(Number(s.riskPerTrade||1)/100))reasons.push('Risk amount exceeds configured risk-per-trade allowance (manual balance)');if(open>=Number(s.maxOpenPositions))reasons.push('Max open-position count reached');let r=riskReport(a);if(r.flags.includes('Daily loss limit reached'))reasons.push('Daily journal loss limit reached');if(r.flags.includes('Loss streak limit reached'))reasons.push('Loss-streak limit reached');let o={id:'paper_'+Date.now(),accountId:a.id,symbol,side,entry,sl,tp,riskAmount:riskAmt,status:reasons.length?'BLOCKED':'SIMULATED',reason:reasons.join('; ')||'Passed configured checks; simulation only',created:new Date().toISOString()};orders.push(o);save();render();toast(o.status==='BLOCKED'?'Paper trade blocked':'Paper order simulated')}
-function journalPage(){return `<h1>Trade journal</h1><div class="card"><div class="row"><div><label>Account</label><select id="ja"><option value="">Unassigned</option>${accounts.map(a=>`<option value="${esc(a.id)}">${esc(a.name)}</option>`).join('')}</select></div><div><label>Symbol</label><input id="jsym"></div><div><label>Trade date</label><input id="jdate" type="date" value="${new Date().toISOString().slice(0,10)}"></div><div><label>R multiple</label><input id="jr" type="number" step="any"></div></div><button class="btn primary" onclick="addJournal()">Add record</button><button class="btn" onclick="exportCSV()">Export CSV</button><label class="btn">Import CSV <input type="file" accept=".csv" style="display:none" onchange="importCSV(event)"></label></div><table><thead><tr><th>Date</th><th>Account</th><th>Symbol</th><th>R</th><th></th></tr></thead><tbody>${journal.slice().reverse().map(t=>`<tr><td>${esc(t.date)}</td><td>${esc(account(t.accountId)?.name||'Unassigned')}</td><td>${esc(t.symbol)}</td><td>${fmt(t.rMultiple)}</td><td><button class="btn" onclick="removeJournal('${t.id}')">Delete</button></td></tr>`).join('')}</tbody></table>`}
-function addJournal(){let symbol=$('#jsym').value.trim(),r=Number($('#jr').value);if(!symbol||!$('#jr').value)return toast('Fill symbol and R');journal.push({id:'j_'+Date.now(),accountId:$('#ja').value||null,symbol,date:$('#jdate').value,rMultiple:r});save();render()}
-function removeJournal(id){journal=journal.filter(t=>String(t.id)!==String(id));save();render()}
-function exportCSV(){let rows=[['date','accountId','symbol','rMultiple'],...journal.map(t=>[t.date,t.accountId||'',t.symbol,t.rMultiple])];download('tradeguard-journal.csv',rows.map(r=>r.map(csvCell).join(',')).join('\n'))}
-function csvCell(v){return '"'+String(v??'').replace(/"/g,'""')+'"'}
-function download(name,data){let blob=new Blob([data],{type:'text/csv'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
-function importCSV(e){let f=e.target.files[0];if(!f)return;let reader=new FileReader();reader.onload=()=>{try{let rows=parseCSV(reader.result),head=rows.shift().map(x=>x.toLowerCase());rows.forEach(row=>{let o={};head.forEach((h,i)=>o[h]=row[i]);journal.push({id:'imp_'+Date.now()+'_'+Math.random(),date:o.date||'',accountId:o.accountid||null,symbol:o.symbol||'',rMultiple:Number(o.rmultiple)||0})});save();render();toast('Imported CSV')}catch{toast('CSV parse failed')}};reader.readAsText(f)}
-function parseCSV(s){let rows=[],row=[],v='',q=false;for(let i=0;i<s.length;i++){let c=s[i];if(q&&c==='"'&&s[i+1]==='"'){v+='"';i++}else if(c==='"')q=!q;else if(c===','&&!q){row.push(v);v=''}else if((c==='\n'||c==='\r')&&!q){if(c==='\r'&&s[i+1]==='\n')i++;row.push(v);if(row.some(x=>x!==''))rows.push(row);row=[];v=''}else v+=c}row.push(v);if(row.some(x=>x!==''))rows.push(row);return rows}
- function connectorPage(){return `<h1>Read-only broker connection architecture</h1><div class="card"><span class="warn">NOT CONNECTED</span><p>Broker adapters are not implemented in this bundle. Connection profiles are intentionally not allowed to store credentials in browser storage.</p><p>Planned backend interface:</p><ol class="list"><li>Provider-specific OAuth/API credential provisioning via server-side secret bindings.</li><li>Read-only scopes: account metadata, equity/balance, positions and order history.</li><li>Adapter normalization and timestamped source provenance.</li><li>Staleness detection, provider outage handling and explicit disconnect/revoke.</li></ol><p class="mono">GET /api/broker/status · GET /api/broker/account · GET /api/broker/positions</p></div><div class="card"><h3>Live-data status</h3><span class="status">SIMULATED / USER-ENTERED DATA ONLY</span><p>No endpoint in this project returns live brokerage data.</p></div>`}
-function readinessPage(){return `<h1>Launch readiness</h1><div class="card"><h3>Checklist</h3><ul class="list"><li>✓ Client-side validation and journal-based thresholds</li><li>✓ Paper simulation with block conditions</li><li>✓ Existing local-storage keys retained</li><li>✓ Journal CSV import/export</li><li>□ Server-side broker adapters and secret management</li><li>□ Authentication, authorization and tenant isolation</li><li>□ Database persistence, backups, monitoring and audit trail</li><li>□ Provider sandbox integration and external security review</li><li>□ Automated integration, abuse and load tests</li><li>□ Production deployment review and incident response plan</li></ul></div><div class="card"><h3>Stress-test notes</h3><p>Browser-local app cannot safely guarantee enforcement against modified client code, storage tampering, disconnected devices or simultaneous activity. Paper simulation is illustrative, not a production execution system.</p></div><div class="card"><button class="btn" onclick="resetPaper()">Clear paper orders</button><button class="btn" onclick="backup()">Export local backup</button></div>`}
-function resetPaper(){if(confirm('Clear paper orders?')){orders=[];save();render()}}
-function backup(){download('tradeguard-backup.json',JSON.stringify({journal,accounts,guard,orders,exportedAt:new Date().toISOString()},null,2))}
-render();
-</script></body></html>
+function overview(){
+ let rr=journal.reduce((s,t)=>s+(Number(t.r_multiple)||0),0);
+ let blocked=orders.filter(o=>o.status==='blocked').length;
+ return `<h1>Risk Command Center</h1><p class="muted">Authenticated cloud workspace.</p>
+ <div class="grid">
+ <div class="card"><small>Accounts</small><div class="kpi">${accounts.length}</div></div>
+ <div class="card"><small>Journal records</small><div class="kpi">${journal.length}</div></div>
+ <div class="card"><small>Recorded R</small><div class="kpi">${fmt(rr)}R</div></div>
+ <div class="card"><small>Blocked paper records</small><div class="kpi">${blocked}</div></div>
+ </div>
+ <div class="card"><h3>System status</h3><p><span class="status">CLOUD DATA</span> <span class="status">PAPER ONLY</span></p>
+ <p class="muted">No broker connection. No live execution. Client-side paper checks are illustrative.</p>
+ <div class="btns"><button class="btn primary" onclick="go('paper')">Validate paper trade</button><button class="btn" onclick="go('accounts')">Manage accounts</button></div></div>`;
+}
+function accountPage(){
+ return `<h1>Account profiles</h1><div class="card"><h3>Create account</h3>
+ <div class="row"><div><label>Name</label><input id="an"></div><div><label>Provider label</label><input id="ap"></div><div><label>Starting balance</label><input id="ab" type="number"></div></div>
+ <button class="btn primary" onclick="addAccount()">Create account</button></div>
+ ${accounts.map(a=>`<div class="card"><h3>${esc(a.name)}</h3><p>${esc(a.provider_label||'Provider unspecified')} · Profile only</p><p>Balance: ${fmt(a.starting_balance)}</p>
+ <div class="btns"><button class="btn" onclick="editRisk('${a.id}')">Risk settings</button><button class="btn" onclick="go('journal')">Journal</button><button class="btn" onclick="deleteAccount('${a.id}')">Delete</button></div></div>`).join('')||'<p>No accounts yet.</p>'}`;
+}
+async function addAccount(){
+ let name=$('#an').value.trim();if(!name)return toast('Enter account name');
+ let s=normalizeSettings({});
+ let {error}=await sb.from('tg_accounts').insert({name,provider_label:$('#ap').value,starting_balance:Number($('#ab').value)||0,risk_settings:s,open_positions:0});
+ if(error)return toast(error.message);
+ await loadCloud();render();toast('Account created');
+}
+async function deleteAccount(id){
+ if(!confirm('Delete this account?'))return;
+ let {error}=await sb.from('tg_accounts').delete().eq('id',id);
+ if(error)return toast(error.message);
+ await loadCloud();render();
+}
+function editRisk(id){
+ let a=account(id);if(!a)return;
+ let s=normalizeSettings(a.risk_settings);
+ $('#view').innerHTML=`<h1>Risk settings · ${esc(a.name)}</h1><div class="card"><div class="row">
+ ${[['riskPerTrade','Risk per trade (%)'],['dailyLossR','Daily loss limit (R)'],['maxDrawdown','Maximum drawdown (%)'],['maxOpenPositions','Maximum open positions'],['maxConsecutiveLosses','Maximum consecutive losses']].map(([k,l])=>`<div><label>${l}</label><input id="r_${k}" type="number" value="${esc(s[k])}"></div>`).join('')}
+ </div><label><input style="width:auto" id="monitoring" type="checkbox" ${s.monitoring?'checked':''}> Monitoring enabled</label>
+ <button class="btn primary" onclick="saveRisk('${id}')">Save settings</button><button class="btn" onclick="go('accounts')">Cancel</button></div>`;
+}
+async function saveRisk(id){
+ let a=account(id),s=normalizeSettings(a.risk_settings);
+ ['riskPerTrade','dailyLossR','maxDrawdown','maxOpenPositions','maxConsecutiveLosses'].forEach(k=>s[k]=Number($('#r_'+k).value));
+ s.monitoring=$('#monitoring').checked;
+ let {error}=await sb.from('tg_accounts').update({risk_settings:s}).eq('id',id);
+ if(error)return toast(error.message);
+ await loadCloud();go('accounts');toast('Settings saved');
+}
+function riskReport(a){
+ let ts=journal.filter(t=>String(t.account_id||'')===String(a.id));
+ let today=new Date().toISOString().slice(0,10);
+ let day=ts.filter(t=>(t.trade_date||'').slice(0,10)===today);
+ let s=normalizeSettings(a.risk_settings);
+ let dailyR=day.reduce((n,t)=>n+(Number(t.r_multiple)||0),0);
+ let streak=0;for(let t of [...ts].sort((x,y)=>(y.trade_date||'').localeCompare(x.trade_date||''))){if(Number(t.r_multiple)<0)streak++;else break}
+ let flags=[];if(dailyR<=-Math.abs(Number(s.dailyLossR)||3))flags.push('Daily loss limit reached');
+ if(streak>=Number(s.maxConsecutiveLosses||3))flags.push('Loss streak limit reached');
+ return{dailyR,streak,flags,settings:s};
+}
+function riskPage(){
+ return `<h1>Account Risk Engine</h1><p class="muted">Journal-based evaluation, not broker-verified risk.</p>
+ ${accounts.map(a=>{let r=riskReport(a);return `<div class="card"><h3>${esc(a.name)}</h3><div class="grid"><div><small>Daily R</small><div class="kpi">${fmt(r.dailyR)}R</div></div><div><small>Consecutive losses</small><div class="kpi">${r.streak}</div></div><div><small>Daily limit</small><div class="kpi">${r.settings.dailyLossR}R</div></div></div>${r.flags.map(f=>`<p class="danger">${esc(f)}</p>`).join('')||'<span class="status">No journal threshold breach</span>'}</div>`}).join('')||'<p>Create an account first.</p>'}`;
+}
+function paperPage(){
+ return `<h1>Paper trade validation</h1><p class="muted">Simulation only.</p><div class="card"><div class="row">
+ <div><label>Account</label><select id="pa">${accounts.map(a=>`<option value="${esc(a.id)}">${esc(a.name)}</option>`).join('')}</select></div>
+ <div><label>Symbol</label><input id="ps"></div><div><label>Side</label><select id="side"><option>BUY</option><option>SELL</option></select></div>
+ <div><label>Entry</label><input id="entry" type="number" step="any"></div><div><label>Stop loss</label><input id="sl" type="number" step="any"></div><div><label>Take profit</label><input id="tp" type="number" step="any"></div>
+ <div><label>Risk amount</label><input id="riskAmt" type="number"></div><div><label>Open positions (manual)</label><input id="opn" type="number" value="0"></div>
+ </div><button class="btn primary" onclick="validatePaper()">Validate & simulate</button></div>
+ <h3>Orders</h3>${orders.map(o=>`<div class="card"><b>${esc(o.symbol)} ${esc(o.side)}</b> · ${esc(o.status)}<p>${esc(o.block_reason||'Simulated')} · Risk ${fmt(o.risk_amount)}</p></div>`).join('')||'<p>No paper orders.</p>'}`;
+}
+async function validatePaper(){
+ if(!accounts.length)return toast('Create an account first');
+ let a=account($('#pa').value),s=normalizeSettings(a.risk_settings);
+ let symbol=$('#ps').value.trim(),entry=Number($('#entry').value),sl=Number($('#sl').value),tp=Number($('#tp').value),riskAmt=Number($('#riskAmt').value),open=Number($('#opn').value);
+ if(!symbol||!entry||!sl||!tp||!riskAmt)return toast('Fill all fields');
+ let side=$('#side').value,valid=side==='BUY'?sl<entry&&tp>entry:sl>entry&&tp<entry;
+ let reasons=[];if(!valid)reasons.push('Stop/target geometry invalid');
+ if(riskAmt>Number(a.starting_balance||0)*(Number(s.riskPerTrade||1)/100))reasons.push('Risk exceeds allowance');
+ if(open>=Number(s.maxOpenPositions))reasons.push('Maximum open positions reached');
+ let r=riskReport(a);if(r.flags.length)reasons.push(...r.flags);
+ let payload={account_id:a.id,symbol,side,entry_price:entry,stop_loss:sl,take_profit:tp,risk_amount:riskAmt,status:reasons.length?'blocked':'simulated',block_reason:reasons.join('; ')||'Passed local checks; simulation only'};
+ let {error}=await sb.from('tg_paper_orders').insert(payload);
+ if(error)return toast(error.message);
+ await loadCloud();render();toast(reasons.length?'Paper order blocked':'Simulated only');
+}
+function journalPage(){
+ return `<h1>Trade journal</h1><div class="card"><div class="row">
+ <div><label>Account</label><select id="ja"><option value="">Unassigned</option>${accounts.map(a=>`<option value="${esc(a.id)}">${esc(a.name)}</option>`).join('')}</select></div>
+ <div><label>Symbol</label><input id="jsym"></div><div><label>Date</label><input id="jdate" type="date" value="${new Date().toISOString().slice(0,10)}"></div>
+ <div><label>Side</label><select id="jside"><option>BUY</option><option>SELL</option></select></div><div><label>R multiple</label><input id="jr" type="number" step="any"></div>
+ <div><label>Risk amount</label><input id="jra" type="number"></div><div><label>Entry price</label><input id="je" type="number" step="any"></div><div><label>Exit price</label><input id="jx" type="number" step="any"></div></div>
+ <label>Notes</label><textarea id="jn"></textarea><button class="btn primary" onclick="addJournal()">Add record</button></div>
+ <table><thead><tr><th>Date</th><th>Account</th><th>Symbol</th><th>R</th><th></th></tr></thead><tbody>
+ ${journal.map(t=>`<tr><td>${esc(t.trade_date)}</td><td>${esc(account(t.account_id)?.name||'Unassigned')}</td><td>${esc(t.symbol)}</td><td>${fmt(t.r_multiple)}</td><td><button class="btn" onclick="removeJournal('${t.id}')">Delete</button></td></tr>`).join('')}</tbody></table>`;
+}
+async function addJournal(){
+ let symbol=$('#jsym').value.trim(),r=$('#jr').value;
+ if(!symbol||r==='')return toast('Fill symbol and R multiple');
+ let payload={account_id:$('#ja').value||null,symbol,trade_date:$('#jdate').value,side:$('#jside').value,r_multiple:Number(r),risk_amount:Number($('#jra').value)||null,entry_price:Number($('#je').value)||null,exit_price:Number($('#jx').value)||null,notes:$('#jn').value};
+ let {error}=await sb.from('tg_journal').insert(payload);
+ if(error)return toast(error.message);
+ await loadCloud();render();toast('Journal record saved');
+}
+async function removeJournal(id){
+ if(!confirm('Delete journal record?'))return;
+ let {error}=await sb.from('tg_journal').delete().eq('id',id);
+ if(error)return toast(error.message);
+ await loadCloud();render();
+}
+function readinessPage(){
+ return `<h1>Launch readiness</h1><div class="card"><h3>Checklist</h3><ul class="list">
+ <li>✓ Supabase authentication UI</li><li>✓ Cloud accounts</li><li>✓ Cloud journal</li><li>✓ Cloud paper orders</li><li>✓ Cloud risk settings</li>
+ <li>□ Server-side risk enforcement</li><li>□ RLS isolation testing</li><li>□ Backups and monitoring</li><li>□ Security review</li><li>□ Broker sandbox integration</li></ul></div>
+ <div class="card"><h3>Security limitation</h3><p>Paper trade checks currently run in the browser. They are not an authoritative server risk engine and must not be relied on to protect a real trading account.</p></div>`;
+}
+window.go=go;window.signIn=signIn;window.signUp=signUp;window.resetPassword=resetPassword;window.signOut=signOut;
+window.addAccount=addAccount;window.deleteAccount=deleteAccount;window.editRisk=editRisk;window.saveRisk=saveRisk;
+window.validatePaper=validatePaper;window.addJournal=addJournal;window.removeJournal=removeJournal;
+
+const {data:{session}}=await sb.auth.getSession();
+if(session){user=session.user;await init()}
+sb.auth.onAuthStateChange((event,session)=>{
+ if(event==='SIGNED_OUT'){user=null;$('#workspace').classList.add('hidden');$('#auth').classList.remove('hidden')}
+});
+</script>
+</body>
+</html>
