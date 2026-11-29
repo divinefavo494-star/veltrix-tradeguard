@@ -184,7 +184,18 @@ pnl:$("pnl").value===""?null:+$("pnl").value,
 followed:$("followed").value,
 notes:$("notes").value.trim()
 };
-
+const normalize=value=>String(value??"").trim().toLowerCase();
+const duplicate=trades.some(t=>
+normalize(t.date)===normalize(trade.date)&&
+normalize(t.instrument)===normalize(trade.instrument)&&
+normalize(t.direction)===normalize(trade.direction)&&
+normalize(t.setup)===normalize(trade.setup)&&
+normalize(t.outcome)===normalize(trade.outcome)&&
+t.r===trade.r&&t.pnl===trade.pnl&&
+normalize(t.followed)===normalize(trade.followed)&&
+normalize(t.notes)===normalize(trade.notes)
+);
+if(duplicate&&!confirm("This appears to be an identical trade already in your journal. Save another copy anyway?"))return;
 trades.push(trade);
 saveTrades();
 this.reset();
