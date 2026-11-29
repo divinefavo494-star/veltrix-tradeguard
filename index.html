@@ -520,15 +520,25 @@ localStorage.setItem(ACCOUNTS_KEY,JSON.stringify(accounts));
 function normalizeAccount(account){
 return {
 accountId:account.id,
+ providerId:account.platform.toLowerCase().replace(/\s+/g,"_"),
+accountLabel:account.label,
+accountType:account.type,
+baseCurrency:account.currency,
 platform:account.platform,
 accountName:account.label,
 accountType:account.type,
 currency:account.currency,
 
 connection:{
+ provider:account.platform,
+providerId:account.platform.toLowerCase().replace(/\s+/g,"_"),
 status:account.connectionStatus||"profile_only",
+ identityVerified:false,
+connectionMode:"manual_profile",
 source:account.dataSource||"manual_profile",
-lastSync:account.lastSyncAt||null
+lastSync:account.lastSyncAt||null,
+ createdAt:account.createdAt||null,
+updatedAt:account.updatedAt||null,
 },
 
 metrics:{
