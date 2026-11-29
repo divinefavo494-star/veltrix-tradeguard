@@ -626,7 +626,7 @@ $("connectedCount").textContent=accounts.length;
 $("accountRows").innerHTML=accounts.map(a=>`
 <tr>
 <td>${escapeHTML(a.platform)}</td>
-<td>${escapeHTML(a.label)}</td>
+<td>${escapeHTML(a.label)}${getReadinessBadge(a)}</td>
 <td>${escapeHTML(a.type)}</td>
 <td>${escapeHTML(a.currency)}</td>
 <td><span class="tag">Profile Only</span></td>
