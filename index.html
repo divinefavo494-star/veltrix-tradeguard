@@ -68,7 +68,7 @@ $("aiForm").addEventListener("submit",async e=>{e.preventDefault();$("aiBtn").di
 
 // Broker connector integration — authentication and provisioning via the Cloudflare gateway.
 const TG_SUPABASE_URL="https://ejgmvtgaxrizbrntjgus.supabase.co";
-const TG_SUPABASE_KEY="YOUR_SUPABASE_PUBLISHABLE_KEY_HERE"; // Replace with project's publishable/anon key (never service-role key).
+const TG_SUPABASE_KEY="sb_publishable_XHdIDEeTamTH5807HPfGSw_ccpYPtdU";
 const TG_GATEWAY="https://tradeguard-broker-gateway.divinefavo494.workers.dev";
 let tgSb=null,tgSession=null;
  function tgInit(){try{if(!window.supabase||TG_SUPABASE_KEY.includes("YOUR_")){ $("tgAuthStatus").textContent="Set the Supabase publishable key in the file to enable cloud sign-in.";return;}tgSb=window.supabase.createClient(TG_SUPABASE_URL,TG_SUPABASE_KEY);tgSb.auth.getSession().then(({data})=>{tgSession=data.session;tgUpdateAuth();tgRefresh()});tgSb.auth.onAuthStateChange((_event,session)=>{tgSession=session;tgUpdateAuth();if(session)tgRefresh()})}catch(e){$("tgAuthStatus").textContent="Auth initialization failed: "+e.message}}
