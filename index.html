@@ -50,6 +50,8 @@ table{width:100%;border-collapse:collapse;min-width:700px}th,td{text-align:left;
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const JKEY="veltrix_tradeguard_v2_journal",GKEY="veltrix_tradeguard_v2_guard",AKEY="veltrix_tradeguard_v2_accounts",PKEY="veltrix_tradeguard_paper_ledger",CKEY="veltrix_tradeguard_launch_checks",AUDKEY="veltrix_tradeguard_audit";
+  const TG_SUPABASE_URL="https://ejgmvtgaxrizbrntjgus.supabase.co";
+const TG_SUPABASE_KEY="sb_publishable_XHdIDEeTamTH5807HPfGSw_ccpYPtdU";
 const $=id=>document.getElementById(id);
 let trades=JSON.parse(localStorage.getItem(JKEY)||"[]"),accounts=JSON.parse(localStorage.getItem(AKEY)||"[]"),paper=JSON.parse(localStorage.getItem(PKEY)||"[]"),audit=JSON.parse(localStorage.getItem(AUDKEY)||"[]"),checks=JSON.parse(localStorage.getItem(CKEY)||"{}");
 let guard=JSON.parse(localStorage.getItem(GKEY)||'{"maxTrades":5,"dailyLimit":3,"maxLosses":3}'),editing=null,calDate=new Date();
