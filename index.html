@@ -46,6 +46,25 @@ table{width:100%;border-collapse:collapse;min-width:700px}th,td{text-align:left;
 <div class="card"><h2>Sign in to VELTRIX cloud</h2><div class="formgrid"><div><label>Email</label><input id="tgEmail" type="email" autocomplete="email"></div><div><label>Password</label><input id="tgPassword" type="password" autocomplete="current-password"></div></div><button onclick="tgAuth('signin')">Sign in</button> <button class="secondary" onclick="tgAuth('signup')">Create account</button> <button class="danger" onclick="tgSignout()">Sign out</button><p id="tgAuthStatus" class="small">Authentication status: checking…</p></div>
 <div class="card"><h2>Provision a connector</h2><div class="formgrid"><div><label>Connection name</label><input id="tgConnectionName" placeholder="My MT5 demo"></div><div><label>Broker</label><input id="tgBrokerName" placeholder="Broker name"></div><div><label>Server</label><input id="tgServerName" placeholder="Server (optional)"></div><div><label>Account login/ID</label><input id="tgAccountLogin" placeholder="Account identifier"></div></div><button class="gold" onclick="tgProvision()">Generate connector token</button><div id="tgProvisionResult"></div></div>
 <div class="card"><h2>Existing connections</h2><button class="secondary" onclick="tgRefresh()">Refresh</button><div id="tgConnections">Sign in to load connection records.</div></div><div class="card"><h2>Latest account snapshots</h2><div id="tgSnapshots">Sign in to load snapshots.</div></div><p class="small">Broker connections and snapshots are cloud records. The existing journal, account profiles and paper ledger in this file remain stored in this browser unless separately migrated.</p></section>
+<section id="tgSimulator" class="page">
+  <h1>Broker Test Simulator</h1>
+  <div class="card">
+    <div class="notice">
+      Simulated data only. No real broker connection.
+    </div>
+
+    <label>Connector token</label>
+    <textarea id="simToken" placeholder="Paste your connector token here"></textarea>
+
+    <button class="gold" onclick="tgSendTestSnapshot()">
+      Send simulated snapshot
+    </button>
+
+    <div id="simResult" class="notice">
+      Ready for test
+    </div>
+  </div>
+</section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
